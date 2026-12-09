@@ -42,8 +42,8 @@ p{color:var(--gris);margin-top:12px}
   const C = window.AKAW, q = new URLSearchParams(location.search);
   const L = ['es', 'en'].includes(q.get('l')) ? q.get('l') : ((navigator.language || '').startsWith('es') ? 'es' : 'en');
   const T = {
-    en: { t: 'Your shack is <em>booked.</em>', s: 'We sent the confirmation to your email. See you in La Saladita!', shack: 'Shack', fechas: 'Dates', hue: 'Guests', total: 'Total', pagado: 'Paid today', saldo: 'Balance (charged automatically on {f})', wa: 'WhatsApp us', volver: 'Back to Casa Akaw', ref: 'Booking', pend: 'Confirming your payment…', demo: 'Demo mode · nothing was charged' },
-    es: { t: 'Tu shack está <em>reservado.</em>', s: 'Te enviamos la confirmación por correo. ¡Nos vemos en La Saladita!', shack: 'Shack', fechas: 'Fechas', hue: 'Huéspedes', total: 'Total', pagado: 'Pagado hoy', saldo: 'Saldo (se cobra solo el {f})', wa: 'Escríbenos por WhatsApp', volver: 'Volver a Casa Akaw', ref: 'Reserva', pend: 'Confirmando tu pago…', demo: 'Modo demo · no se cobró nada' },
+    en: { t: 'Your shack is <em>booked.</em>', s: 'We sent the confirmation to your email. See you in La Saladita!', shack: 'Shack', fechas: 'Dates', hue: 'Guests', total: 'Total', pagado: 'Paid today', saldo: 'Balance (charged automatically on {f})', wa: 'WhatsApp us', volver: 'Back to Casa Akaw', ref: 'Booking', pend: 'Confirming your payment…', demo: 'Demo mode · nothing was charged', mascota: 'Pets' },
+    es: { t: 'Tu shack está <em>reservado.</em>', s: 'Te enviamos la confirmación por correo. ¡Nos vemos en La Saladita!', shack: 'Shack', fechas: 'Fechas', hue: 'Huéspedes', total: 'Total', pagado: 'Pagado hoy', saldo: 'Saldo (se cobra solo el {f})', wa: 'Escríbenos por WhatsApp', volver: 'Volver a Casa Akaw', ref: 'Reserva', pend: 'Confirmando tu pago…', demo: 'Modo demo · no se cobró nada', mascota: 'Mascotas' },
   }[L];
   const dinero = (n) => new Intl.NumberFormat(L === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: C.moneda, maximumFractionDigits: 0 }).format(n);
   const fecha = (d) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -53,7 +53,7 @@ p{color:var(--gris);margin-top:12px}
   let b;
   if (q.get('demo')) {
     document.getElementById('demo').style.display = 'inline-block';
-    b = { tipo: q.get('tipo'), check_in: q.get('in'), check_out: q.get('out'), guests: q.get('hue'), total: +q.get('total'), paid: +q.get('hoy'), balance: +q.get('saldo'), balance_date: q.get('fs'), ref: 'DEMO' };
+    b = { tipo: q.get('tipo'), check_in: q.get('in'), check_out: q.get('out'), guests: q.get('hue'), total: +q.get('total'), paid: +q.get('hoy'), balance: +q.get('saldo'), balance_date: q.get('fs'), ref: 'DEMO', mascota: q.get('mascota') };
   } else if (q.get('b') && C.api) {
     // confirmación real: el webhook de Stripe ya marcó la reserva; se consulta por id + sesión
     for (let i = 0; i < 8 && !b; i++) {
@@ -69,6 +69,7 @@ p{color:var(--gris);margin-top:12px}
     <div><span>${T.shack}</span><b>${tipo ? tipo.nombre[L] + (conAc ? (L === "es" ? " · con aire acondicionado" : " · with A/C") : "") : b.tipo}</b></div>
     <div><span>${T.fechas}</span><b>${fecha(b.check_in)} → ${fecha(b.check_out)}</b></div>
     <div><span>${T.hue}</span><b>${b.guests}</b></div>
+      ${b.mascota ? `<div><span>${T.mascota}</span><b>${b.mascota}</b></div>` : ''}
     <div><span>${T.total}</span><b>${dinero(b.total)}</b></div>
     <div class="hoy"><span>${T.pagado}</span><span>${dinero(b.paid)}</span></div>
     ${b.balance > 0 ? `<div><span>${T.saldo.replace('{f}', fecha(b.balance_date))}</span><b>${dinero(b.balance)}</b></div>` : ''}`;
