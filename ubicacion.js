@@ -36,6 +36,10 @@
     });
     const ez = (x) => { x = Math.min(1, Math.max(0, x)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
     const lerp = (a, b, k) => a + (b - a) * k;
+ const CAMINO = [CASA, [-101.76667, 17.84461], [-101.76706, 17.84423], [-101.76716, 17.84404], [-101.76725, 17.84383], [-101.76742, 17.8435], [-101.76755, 17.84336], [-101.76774, 17.84362], [-101.76796, 17.84367], [-101.76833, 17.8435], [-101.76871, 17.84351], [-101.76954, 17.84351], PLAYA];
+ const tramosC = []; let totalC = 0;
+ for (let i = 1; i < CAMINO.length; i++) { const d = Math.hypot(CAMINO[i][0] - CAMINO[i - 1][0], CAMINO[i][1] - CAMINO[i - 1][1]); tramosC.push(d); totalC += d; }
+ const parcial = (k) => { let obj = k * totalC; const pts = [CAMINO[0]]; for (let i = 1; i < CAMINO.length; i++) { if (obj <= 0) break; const d = tramosC[i - 1]; if (obj >= d) { pts.push(CAMINO[i]); obj -= d; } else { pts.push([lerp(CAMINO[i - 1][0], CAMINO[i][0], obj / d), lerp(CAMINO[i - 1][1], CAMINO[i][1], obj / d)]); obj = 0; } } return pts.length > 1 ? pts : [CAMINO[0], CAMINO[0]]; };
     let ultimo = -1;
     function cuadro() {
       const r = sec.getBoundingClientRect(), tot = sec.offsetHeight - innerHeight, p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, tot)));
@@ -53,7 +57,7 @@
         mapa.jumpTo({ center: [fin[0] + (ini[0] - fin[0]) * f, fin[1] + (ini[1] - fin[1]) * f], zoom: z, pitch: lerp(0, 55, kC), bearing: lerp(0, -78, kC), padding: movil ? { top: 230, bottom: 60, left: 0, right: 0 } : { left: 460, top: 0, right: 0, bottom: 0 } });
         // 3) camino a la playa (0.8–0.95)
         const kP = ez((p - 0.8) / 0.15);
-        if (mapa.getSource('pie')) mapa.getSource('pie').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: [CASA, [lerp(CASA[0], PLAYA[0], kP), lerp(CASA[1], PLAYA[1], kP)]] } });
+ if (mapa.getSource('pie')) mapa.getSource('pie').setData({ type: 'Feature', geometry: { type: 'LineString', coordinates: parcial(kP) } });
         mZih.style.opacity = String(1 - kC); mTro.style.opacity = String(Math.min(kR, 1 - kC) > 0 ? 1 - kC : 0);
         mPlaya.style.opacity = String(kP); mCasa.style.opacity = String(Math.max(0.6, kR));
         const act = p < 0.12 ? 0 : p < 0.42 ? 1 : p < 0.8 ? 2 : 3;
