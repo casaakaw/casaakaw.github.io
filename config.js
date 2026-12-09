@@ -18,7 +18,7 @@ window.AKAW = {
   admin: { supabase: '', llave: '', api: '' },
 
   moneda: 'MXN',
-  anticipo: 0.50, // se cobra al reservar
+  anticipo: 0.50, tarifaMascota: 750, // se cobra al reservar
     diasCobroSaldo: 0,         // el saldo se cobra el día de la llegada
   minNoches: 1,               // el tarifario cotiza desde 1 noche
   checkIn: '15:00',
@@ -51,7 +51,7 @@ window.AKAW = {
   },
 
   tipos: [
-    { id: 'single', ac: 'single-ac', huespedes: 2,
+    { id: 'single', ac: 'single-ac', mascotas: true, huespedes: 2,
       m2: 28, interior: 17, terraza: 11, camas: { en: '1 queen bed', es: '1 cama queen' },
       img: 'img/tipo-sencilla-1.jpg', galeria: ['img/tipo-sencilla-1.jpg','img/tipo-sencilla-2.jpg','img/tipo-sencilla-3.jpg','img/tipo-sencilla-4.jpg'], galeriaAc: ['img/tipo-sencilla-ac-1.jpg','img/tipo-sencilla-ac-2.jpg','img/tipo-sencilla-ac-3.jpg','img/tipo-sencilla-ac-4.jpg'],
       nombre: { en: 'Single Surf Shack', es: 'Single Surf Shack' },
