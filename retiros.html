@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retiros y grupos · Casa Akaw</title>
+<meta name="description" content="Retiros corporativos y de yoga y wellness en Casa Akaw, Playa La Saladita: toda la propiedad para tu grupo, 18 shacks, palapa, alberca y deck de wellness en la azotea.">
+<meta property="og:title" content="Retiros y grupos · Casa Akaw">
+<meta property="og:description" content="Toda la propiedad para tu grupo: 18 shacks en Playa La Saladita.">
+<meta property="og:image" content="img/retiro-palapa.jpg">
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--arena:#F3EBDD;--arena-b:#EADFCB;--papel:#FBF7F0;--tinta:#1C2724;--gris:#5E6A64;--oceano:#0F5E63;--oceano-b:#167A80;--terra:#C9653B;--palma:#2F5D45;--linea:rgba(28,39,36,.12);--serif:'Fraunces',Georgia,serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--arena);color:var(--tinta);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+.env{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.05;letter-spacing:-.015em}
+em{font-style:italic;font-weight:500;color:var(--terra)}
+.etiqueta{font:600 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--oceano)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:0;background:var(--terra);color:#fff;font:600 15px var(--sans);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.boton:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(201,101,59,.3);background:#b8582f}
+.boton.secundario{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.boton.secundario:hover{background:var(--tinta);color:var(--arena)}
+.boton.claro{background:#fff;color:var(--tinta)}
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+header.solida{background:rgba(243,235,221,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linea)}
+.barra{display:flex;align-items:center;gap:28px;padding:16px 24px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:34px;width:auto}
+.logo span{font:700 22px var(--serif);color:#fff}
+.logo .oscuro{display:none}
+header.solida .logo .oscuro{display:block}
+header.solida .logo .claro{display:none}
+header.solida .logo span{color:var(--tinta)}
+nav{margin-left:auto;display:flex;gap:24px;font-size:14px}
+nav a{color:#fff;opacity:.92}
+nav a:hover{opacity:1}
+nav a.activo{color:#FFD9C2;font-weight:700}
+header.solida nav a{color:var(--tinta)}
+header.solida nav a.activo{color:var(--terra)}
+.idioma{background:transparent;border:1.5px solid rgba(255,255,255,.65);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer}
+header.solida .idioma{color:var(--tinta);border-color:var(--tinta)}
+.portada{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0f3d3a}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,28,.15),rgba(10,30,28,.55));z-index:1}
+.portada-info{position:relative;z-index:2;color:#fff;padding:150px 24px 84px}
+.portada-info .etiqueta{color:#FFE9D6}
+.portada h1{font-size:clamp(48px,7vw,92px);text-shadow:0 2px 20px rgba(0,0,0,.35);max-width:900px}
+.portada .lead{font-size:clamp(17px,2.2vw,21px);max-width:640px;margin-top:18px;color:#fff}
+.portada .boton{margin-top:28px}
+.wa-texto{position:absolute;right:24px;bottom:24px;z-index:3;display:flex;gap:8px;align-items:center;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px);font-size:14px}
+section{padding:110px 0}
+.cabeza{max-width:680px}
+.cabeza h2{font-size:clamp(36px,5vw,56px);margin:14px 0 18px}
+.lead{font-size:18px;color:var(--gris);max-width:640px}
+.nota{font-size:14px;color:var(--gris);margin-top:18px}
+.pistas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.pista{background:var(--papel);border:1px solid var(--linea);border-radius:22px;overflow:hidden}
+.pista img{height:300px;width:100%;object-fit:cover}
+.pista-info{padding:28px}
+.pista-info h3{font-size:28px;margin-bottom:10px}
+.pista-info p{color:var(--gris)}
+.espacios-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-top:44px}
+.espacios-grid img{border-radius:22px;height:430px;width:100%;object-fit:cover}
+.lista-check{list-style:none;display:grid;gap:12px}
+.lista-check li{padding-left:28px;position:relative}
+.lista-check li::before{content:'✓';position:absolute;left:0;color:var(--palma);font-weight:700}
+.tabla-wrap{overflow-x:auto;border:1px solid var(--linea);border-radius:18px;background:var(--papel);margin-top:36px}
+table.tarifas{width:100%;border-collapse:collapse;min-width:640px}
+.tarifas th,.tarifas td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--linea);vertical-align:top}
+.tarifas th{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--oceano)}
+.tarifas td{font-size:15px}
+.tarifas tr:last-child td{border-bottom:0}
+.tarifas td strong{font-size:17px}
+.tarifas .meses{display:block;font-size:13px;color:var(--gris);margin-top:2px}
+.form-retiro{background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:32px;max-width:720px;margin-top:36px}
+.campo{margin-bottom:18px}
+.campo label{display:block;font:600 13px var(--sans);margin-bottom:8px;letter-spacing:.04em}
+.campo input,.campo select,.campo textarea{width:100%;padding:14px 16px;border:1.5px solid var(--linea);border-radius:12px;background:#fff}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--oceano)}
+.campo textarea{min-height:110px;resize:vertical}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{background:var(--tinta);color:#EFE9DC;padding:64px 0 32px}
+.pie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.pie h4{font:600 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px;color:#fff}
+.pie a{display:block;padding:4px 0;color:#CFC8B8}
+.pie p{color:#CFC8B8;margin-top:12px;font-size:14px}
+.legal{border-top:1px solid rgba(255,255,255,.15);margin-top:40px;padding-top:20px;font-size:13px;color:#9A9382;text-align:center}
+.wa{position:fixed;right:22px;bottom:22px;z-index:50;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.25);font-size:26px}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.aparece.visible{opacity:1;transform:none}
+@media (max-width:900px){nav{display:none}section{padding:70px 0}.pistas,.espacios-grid,.pie{grid-template-columns:1fr}.fila2{grid-template-columns:1fr}.espacios-grid img{height:300px}.form-retiro{padding:24px}}
+</style>
+</head>
+<body>
+<header id="barra">
+<div class="env barra">
+<a href="index.html" class="logo" aria-label="Casa Akaw"><img class="claro" src="img/logo-whit.png" alt=""><img class="oscuro" src="img/logo.png" alt=""><span>Casa Akaw</span></a>
+<nav>
+<a href="index.html#shacks" data-t="n1">Surf shacks</a>
+<a href="index.html#amenidades" data-t="n2">Amenities</a>
+<a href="index.html#galeria" data-t="n3">Gallery</a>
+<a href="index.html#llegar" data-t="n4">Getting here</a>
+<a href="index.html#faq" data-t="n5">FAQ</a>
+<a href="retiros.html" class="activo" data-t="n6">Retreats &amp; groups</a>
+</nav>
+<button id="idioma" class="idioma">EN</button>
+<a class="boton" href="#consulta" data-t="reservar">Book now</a>
+</div>
+</header>
+<main>
+<section class="portada">
+<img src="img/retiro-palapa.jpg" alt="Palapa de Casa Akaw para reuniones de grupo">
+<div class="portada-info env">
+<p class="etiqueta" data-t="r_hero_eti">Retiros y grupos</p>
+<h1 data-t="r_h1" data-html>Retiros y <em>grupos.</em></h1>
+<p class="lead" data-t="r_lead">Toda la propiedad para tu grupo: 18 shacks en Playa La Saladita.</p>
+<a class="boton" href="#consulta" data-t="r_hero_boton">Pide una cotización</a>
+</div>
+<a id="wa-texto" class="wa-texto" href="https://wa.me/527551363231" target="_blank" rel="noopener"><span>WhatsApp</span><span>↗</span></a>
+</section>
+<section id="tipos">
+<div class="env">
+<div class="cabeza aparece">
+<p class="etiqueta" data-t="r_tr_eti">Dos formas de reunirte</p>
+<h2 data-t="r_tr_h2" data-html>Elige tu <em>retiro.</em></h2>
+</div>
+<div class="pistas">
+<article class="pista aparece">
+<img src="img/retiro-coworking.jpg" alt="Coworking de Casa Akaw">
+<div class="pista-info">
+<h3 data-t="r_corp_h3">Corporativos e integración</h3>
+<p data-t="r_corp_p">Coworking con aire acondicionado y Starlink para tus sesiones, palapa y alberca para dinámicas de grupo, y la playa a 6 minutos a pie para actividades de integración y surf.</p>
+</div>
+</article>
+<article class="pista aparece">
+<img src="img/retiro-wellness.jpg" alt="Deck de wellness en la azotea de Casa Akaw">
+<div class="pista-info">
+<h3 data-t="r_yoga_h3">Yoga y wellness</h3>
+<p data-t="r_yoga_p">Practica en el deck de wellness de la azotea, baja el ritmo al compás del lugar y disfruta la alberca, las áreas comunes y el restaurante en el sitio.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="espacios">
+<div class="env">
+<div class="cabeza aparece">
+<p class="etiqueta" data-t="r_esp_eti">La propiedad</p>
+<h2 data-t="r_esp_h2" data-html>Espacios para <em>todos.</em></h2>
+</div>
+<div class="espacios-grid">
+<img class="aparece" src="img/retiro-alberca.jpg" alt="Alberca de Casa Akaw">
+<ul class="lista-check aparece">
+<li data-t="r_esp_li1">18 shacks</li>
+<li data-t="r_esp_li2">Renta de toda la propiedad disponible</li>
+<li data-t="r_esp_li3">Deck de wellness en la azotea</li>
+<li data-t="r_esp_li4">Coworking con aire acondicionado</li>
+<li data-t="r_esp_li5">Palapa</li>
+<li data-t="r_esp_li6">Alberca</li>
+<li data-t="r_esp_li7">Restaurante en el sitio</li>
+<li data-t="r_esp_li8">Playa a 6 minutos a pie</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="tarifas">
+<div class="env">
+<div class="cabeza aparece">
+<p class="etiqueta" data-t="r_tar_eti">Tarifas para grupos</p>
+<h2 data-t="r_tar_h2">Tarifas para grupos</h2>
+<p class="lead" data-t="r_tar_p">Renta de toda la propiedad por noche, en MXN, para hasta 20 personas.</p>
+</div>
+<div class="tabla-wrap aparece">
+<table class="tarifas">
+<thead>
+<tr><th scope="col" data-t="r_th_temp">Temporada</th><th scope="col" data-t="r_th_noche">Por noche</th><th scope="col" data-t="r_th_extra">Huésped extra</th><th scope="col" data-t="r_th_pp">Desde por persona</th></tr>
+</thead>
+<tbody>
+<tr><td><strong data-t="r_tb_baja">Temporada baja</strong><span class="meses" data-t="r_tb_baja_m">May–Jun, Sep–Nov</span></td><td data-t="r_tb_baja_n">$24,900 por noche</td><td data-t="r_tb_baja_e">$600 por noche</td><td data-t="r_tb_baja_p">desde $1,245 por persona / noche</td></tr>
+<tr><td><strong data-t="r_tb_media">Temporada media</strong><span class="meses" data-t="r_tb_media_m">Apr, Jul–Aug</span></td><td data-t="r_tb_media_n">$28,900 por noche</td><td data-t="r_tb_media_e">$700 por noche</td><td data-t="r_tb_media_p">desde $1,445 por persona / noche</td></tr>
+<tr><td><strong data-t="r_tb_alta">Temporada alta</strong><span class="meses" data-t="r_tb_alta_m">Dec–Mar</span></td><td data-t="r_tb_alta_n">$34,900 por noche</td><td data-t="r_tb_alta_e">$800 por noche</td><td data-t="r_tb_alta_p">desde $1,745 por persona / noche</td></tr>
+<tr><td><strong data-t="r_tb_pico">Temporada pico</strong><span class="meses" data-t="r_tb_pico_m">Navidad, Año Nuevo, Semana Santa</span></td><td data-t="r_tb_pico_n">$42,900 por noche</td><td data-t="r_tb_pico_e">$900 por noche</td><td data-t="r_tb_pico_p">desde $2,145 por persona / noche</td></tr>
+</tbody>
+</table>
+</div>
+<p class="nota" data-t="r_tar_cond" data-html>Estancia mínima de 2 noches. La renta incluye los 18 shacks y las áreas comunes. La estancia del organizador está incluida dentro de las 20 personas. Los alimentos se cotizan por separado por persona por día con el restaurante del sitio. Anticipo del 50% para confirmar.</p>
+</div>
+</section>
+<section id="incluye">
+<div class="env">
+<div class="cabeza aparece">
+<p class="etiqueta" data-t="r_inc_eti">Qué incluye</p>
+<h2 data-t="r_inc_h2" data-html>Qué <em>incluye.</em></h2>
+</div>
+<ul class="lista-check aparece" style="max-width:680px;margin-top:28px">
+<li data-t="r_inc_li1">Hospedaje en los 18 shacks</li>
+<li data-t="r_inc_li2">Uso de las áreas comunes para el grupo</li>
+<li data-t="r_inc_li3">El precio por persona depende de la temporada y del tamaño del grupo</li>
+<li data-t="r_inc_li4">Una cotización a la medida en menos de 24 horas</li>
+</ul>
+</div>
+</section>
+<section id="consulta">
+<div class="env">
+<div class="cabeza aparece">
+<p class="etiqueta" data-t="r_co_eti">Pide una cotización</p>
+<h2 data-t="r_co_h2" data-html>Cuéntanos de <em>tu grupo.</em></h2>
+</div>
+<form id="form-retiro" class="form-retiro aparece">
+<div class="campo">
+<label for="r-nombre" data-t="r_f_nombre">Nombre</label>
+<input id="r-nombre" name="nombre" type="text" autocomplete="name" required>
+</div>
+<div class="campo">
+<label for="r-contacto" data-t="r_f_contacto">Email o WhatsApp</label>
+<input id="r-contacto" name="contacto" type="text" autocomplete="email" required>
+</div>
+<div class="campo">
+<label for="r-tipo" data-t="r_f_tipo">Tipo de retiro</label>
+<select id="r-tipo" name="tipo">
+<option value="Corporativo e integración" data-t="r_opt_corp">Corporativo e integración</option>
+<option value="Yoga y wellness" data-t="r_opt_yoga">Yoga y wellness</option>
+<option value="Otro" data-t="r_opt_otro">Otro</option>
+</select>
+</div>
+<div class="fila2">
+<div class="campo">
+<label for="r-desde" data-t="r_f_desde">Desde</label>
+<input id="r-desde" name="desde" type="date">
+</div>
+<div class="campo">
+<label for="r-hasta" data-t="r_f_hasta">Hasta</label>
+<input id="r-hasta" name="hasta" type="date">
+</div>
+</div>
+<p class="nota" style="margin-top:-6px;margin-bottom:18px" data-t="r_f_fechas">Fechas tentativas</p>
+<div class="campo">
+<label for="r-personas" data-t="r_f_personas">Número de personas</label>
+<input id="r-personas" name="personas" type="number" min="1" step="1" inputmode="numeric" required>
+</div>
+<div class="campo">
+<label for="r-mensaje" data-t="r_f_mensaje">Mensaje (opcional)</label>
+<textarea id="r-mensaje" name="mensaje"></textarea>
+</div>
+<button class="boton" type="submit" data-t="r_f_enviar">Enviar por WhatsApp</button>
+<p class="nota"><span data-t="r_f_alt">¿Prefieres correo? Escríbenos a</span> <a href="mailto:reservations@casaakaw.com">reservations@casaakaw.com</a></p>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="env pie">
+<div>
+<img src="img/logo-whit.png" alt="Casa Akaw" style="height:34px;width:auto">
+<p data-t="f_p">Surf shacks modernos y sustentables en Playa La Saladita, Guerrero, México.</p>
+</div>
+<div>
+<h4 data-t="f_c">Contacto</h4>
+<a id="f-tel" href="tel:+527551363231">+52 755 136 3231</a>
+<a id="f-mail" href="mailto:reservations@casaakaw.com">reservations@casaakaw.com</a>
+<a id="f-ig" href="https://www.instagram.com/casa.akaw/" target="_blank" rel="noopener">Instagram</a>
+</div>
+<div>
+<h4 data-t="f_r">Hospedaje</h4>
+<a href="index.html#shacks" data-t="n1">Surf shacks</a>
+<a href="index.html#faq" data-t="n5">Preguntas</a>
+<a href="retiros.html" data-t="n6">Retiros y grupos</a>
+</div>
+</div>
+<p class="legal">© 2026 Casa Akaw · Playa La Saladita, Guerrero, México</p>
+</footer>
+<a id="wa-flotante" class="wa" href="https://wa.me/527551363231" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<script src="config.js"></script>
+<script>
+const T = {
+en: {
+n1: 'Surf shacks', n2: 'Amenities', n3: 'Gallery', n4: 'Getting here', n5: 'FAQ', n6: 'Retreats & groups', reservar: 'Book now',
+f_p: 'Modern and sustainable surf shacks in Playa La Saladita, Guerrero, Mexico.', f_c: 'Contact', f_r: 'Stay',
+r_hero_eti: 'Retreats & groups', r_h1: 'Retreats & <em>groups.</em>', r_lead: 'The whole property for your group: 18 shacks at Playa La Saladita.', r_hero_boton: 'Ask for a quote',
+r_tr_eti: 'Two ways to gather', r_tr_h2: 'Choose your <em>retreat.</em>',
+r_corp_h3: 'Corporate & team retreats', r_corp_p: 'Coworking with air conditioning and Starlink for your sessions, the palapa and pool for group dynamics, and the beach a 6-minute walk away for integration activities and surf.',
+r_yoga_h3: 'Yoga & wellness retreats', r_yoga_p: 'Practice on the rooftop wellness deck, slow down to the rhythm of the place, and enjoy the pool, the common areas and the restaurant on site.',
+r_esp_eti: 'The property', r_esp_h2: 'Spaces for <em>everyone.</em>',
+r_esp_li1: '18 shacks', r_esp_li2: 'Full-property buyout available', r_esp_li3: 'Rooftop wellness deck', r_esp_li4: 'Coworking with air conditioning', r_esp_li5: 'Palapa', r_esp_li6: 'Pool', r_esp_li7: 'On-site restaurant', r_esp_li8: 'Beach 6 minutes on foot',
+r_tar_eti: 'Group rates', r_tar_h2: 'Group rates', r_tar_p: 'Buyout of the whole property per night, in MXN, for up to 20 people.',
+r_th_temp: 'Season', r_th_noche: 'Per night', r_th_extra: 'Extra guest', r_th_pp: 'From per person',
+r_tb_baja: 'Low season', r_tb_baja_m: 'May–Jun, Sep–Nov', r_tb_baja_n: '$24,900 per night', r_tb_baja_e: '$600 per night', r_tb_baja_p: 'from $1,245 per person / night',
+r_tb_media: 'Mid season', r_tb_media_m: 'Apr, Jul–Aug', r_tb_media_n: '$28,900 per night', r_tb_media_e: '$700 per night', r_tb_media_p: 'from $1,445 per person / night',
+r_tb_alta: 'High season', r_tb_alta_m: 'Dec–Mar', r_tb_alta_n: '$34,900 per night', r_tb_alta_e: '$800 per night', r_tb_alta_p: 'from $1,745 per person / night',
+r_tb_pico: 'Peak', r_tb_pico_m: 'Christmas, New Year, Easter', r_tb_pico_n: '$42,900 per night', r_tb_pico_e: '$900 per night', r_tb_pico_p: 'from $2,145 per person / night',
+r_tar_cond: "Minimum 2 nights. The buyout includes all 18 shacks and the common areas. The organizer's stay is included within the 20 people. Meals are quoted separately per person per day with the on-site restaurant. 50% deposit to confirm.",
+r_inc_eti: "What's included", r_inc_h2: "What's <em>included.</em>",
+r_inc_li1: 'Accommodation in the 18 shacks', r_inc_li2: 'Use of the common spaces for the group', r_inc_li3: 'Per-person pricing depends on the season and the size of the group', r_inc_li4: 'A tailored quote within 24 hours',
+r_co_eti: 'Ask for a quote', r_co_h2: 'Tell us about <em>your group.</em>',
+r_f_nombre: 'Name', r_f_contacto: 'Email or WhatsApp', r_f_tipo: 'Retreat type', r_f_fechas: 'Tentative dates', r_f_desde: 'From', r_f_hasta: 'To', r_f_personas: 'Number of people', r_f_mensaje: 'Message (optional)', r_f_enviar: 'Send via WhatsApp', r_f_alt: 'Prefer email? Write to',
+r_opt_corp: 'Corporate & team retreats', r_opt_yoga: 'Yoga & wellness retreats', r_opt_otro: 'Other',
+r_m_saludo: 'Hello Casa Akaw! I would like a quote for a group retreat.', r_m_nombre: 'Name', r_m_contacto: 'Contact', r_m_tipo: 'Retreat type', r_m_fechas: 'Tentative dates', r_m_personas: 'People', r_m_mensaje: 'Message'
+},
+es: {
+n1: 'Surf shacks', n2: 'Amenidades', n3: 'Galería', n4: 'Cómo llegar', n5: 'Preguntas', n6: 'Retiros y grupos', reservar: 'Reservar',
+f_p: 'Surf shacks modernos y sustentables en Playa La Saladita, Guerrero, México.', f_c: 'Contacto', f_r: 'Hospedaje',
+r_hero_eti: 'Retiros y grupos', r_h1: 'Retiros y <em>grupos.</em>', r_lead: 'Toda la propiedad para tu grupo: 18 shacks en Playa La Saladita.', r_hero_boton: 'Pide una cotización',
+r_tr_eti: 'Dos formas de reunirte', r_tr_h2: 'Elige tu <em>retiro.</em>',
+r_corp_h3: 'Corporativos e integración', r_corp_p: 'Coworking con aire acondicionado y Starlink para tus sesiones, palapa y alberca para dinámicas de grupo, y la playa a 6 minutos a pie para actividades de integración y surf.',
+r_yoga_h3: 'Yoga y wellness', r_yoga_p: 'Practica en el deck de wellness de la azotea, baja el ritmo al compás del lugar y disfruta la alberca, las áreas comunes y el restaurante en el sitio.',
+r_esp_eti: 'La propiedad', r_esp_h2: 'Espacios para <em>todos.</em>',
+r_esp_li1: '18 shacks', r_esp_li2: 'Renta de toda la propiedad disponible', r_esp_li3: 'Deck de wellness en la azotea', r_esp_li4: 'Coworking con aire acondicionado', r_esp_li5: 'Palapa', r_esp_li6: 'Alberca', r_esp_li7: 'Restaurante en el sitio', r_esp_li8: 'Playa a 6 minutos a pie',
+r_tar_eti: 'Tarifas para grupos', r_tar_h2: 'Tarifas para grupos', r_tar_p: 'Renta de toda la propiedad por noche, en MXN, para hasta 20 personas.',
+r_th_temp: 'Temporada', r_th_noche: 'Por noche', r_th_extra: 'Huésped extra', r_th_pp: 'Desde por persona',
+r_tb_baja: 'Temporada baja', r_tb_baja_m: 'May–Jun, Sep–Nov', r_tb_baja_n: '$24,900 por noche', r_tb_baja_e: '$600 por noche', r_tb_baja_p: 'desde $1,245 por persona / noche',
+r_tb_media: 'Temporada media', r_tb_media_m: 'Apr, Jul–Aug', r_tb_media_n: '$28,900 por noche', r_tb_media_e: '$700 por noche', r_tb_media_p: 'desde $1,445 por persona / noche',
+r_tb_alta: 'Temporada alta', r_tb_alta_m: 'Dec–Mar', r_tb_alta_n: '$34,900 por noche', r_tb_alta_e: '$800 por noche', r_tb_alta_p: 'desde $1,745 por persona / noche',
+r_tb_pico: 'Temporada pico', r_tb_pico_m: 'Navidad, Año Nuevo, Semana Santa', r_tb_pico_n: '$42,900 por noche', r_tb_pico_e: '$900 por noche', r_tb_pico_p: 'desde $2,145 por persona / noche',
+r_tar_cond: 'Estancia mínima de 2 noches. La renta incluye los 18 shacks y las áreas comunes. La estancia del organizador está incluida dentro de las 20 personas. Los alimentos se cotizan por separado por persona por día con el restaurante del sitio. Anticipo del 50% para confirmar.',
+r_inc_eti: 'Qué incluye', r_inc_h2: 'Qué <em>incluye.</em>',
+r_inc_li1: 'Hospedaje en los 18 shacks', r_inc_li2: 'Uso de las áreas comunes para el grupo', r_inc_li3: 'El precio por persona depende de la temporada y del tamaño del grupo', r_inc_li4: 'Una cotización a la medida en menos de 24 horas',
+r_co_eti: 'Pide una cotización', r_co_h2: 'Cuéntanos de <em>tu grupo.</em>',
+r_f_nombre: 'Nombre', r_f_contacto: 'Email o WhatsApp', r_f_tipo: 'Tipo de retiro', r_f_fechas: 'Fechas tentativas', r_f_desde: 'Desde', r_f_hasta: 'Hasta', r_f_personas: 'Número de personas', r_f_mensaje: 'Mensaje (opcional)', r_f_enviar: 'Enviar por WhatsApp', r_f_alt: '¿Prefieres correo? Escríbenos a',
+r_opt_corp: 'Corporativo e integración', r_opt_yoga: 'Yoga y wellness', r_opt_otro: 'Otro',
+r_m_saludo: '¡Hola Casa Akaw! Quiero cotizar un retiro para mi grupo.', r_m_nombre: 'Nombre', r_m_contacto: 'Contacto', r_m_tipo: 'Tipo de retiro', r_m_fechas: 'Fechas tentativas', r_m_personas: 'Personas', r_m_mensaje: 'Mensaje'
+}
+};
+let L = localStorage.getItem('akaw-idioma') || (navigator.language || 'en').slice(0, 2);
+if (!T[L]) L = 'en';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const t = k => (T[L][k] ?? T.en[k] ?? k);
+function pintarTextos() {
+  document.documentElement.lang = L;
+  $$('[data-t]').forEach(el => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v; });
+  $('#idioma').textContent = L === 'en' ? 'ES' : 'EN';
+  const C = window.AKAW || {};
+  const wa = 'https://wa.me/' + (C.whatsapp || '527551363231');
+  const wf = $('#wa-flotante'); if (wf) wf.href = wa;
+  const wt = $('#wa-texto'); if (wt) wt.href = wa;
+  const tel = $('#f-tel'); if (tel && C.telefono) { tel.textContent = C.telefono; tel.href = 'tel:' + C.telefono.replace(/\s/g, ''); }
+  const mail = $('#f-mail'); if (mail && C.email) { mail.textContent = C.email; mail.href = 'mailto:' + C.email; }
+  const ig = $('#f-ig'); if (ig && C.instagram) ig.href = C.instagram;
+}
+$('#idioma').addEventListener('click', () => { L = L === 'en' ? 'es' : 'en'; localStorage.setItem('akaw-idioma', L); pintarTextos(); });
+window.addEventListener('scroll', () => { $('#barra').classList.toggle('solida', window.scrollY > 40); }, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .12 });
+$$('.aparece').forEach(el => io.observe(el));
+pintarTextos();
+$('#form-retiro').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const C = window.AKAW || {};
+  const nombre = $('#r-nombre').value.trim();
+  const contacto = $('#r-contacto').value.trim();
+  const tipo = $('#r-tipo').selectedOptions[0].textContent;
+  const desde = $('#r-desde').value;
+  const hasta = $('#r-hasta').value;
+  const personas = $('#r-personas').value;
+  const mensaje = $('#r-mensaje').value.trim();
+  const fechas = [desde, hasta].filter(Boolean).join(' – ') || '—';
+  const lineas = [t('r_m_saludo'), t('r_m_nombre') + ': ' + nombre, t('r_m_contacto') + ': ' + contacto, t('r_m_tipo') + ': ' + tipo, t('r_m_fechas') + ': ' + fechas, t('r_m_personas') + ': ' + personas];
+  if (mensaje) lineas.push(t('r_m_mensaje') + ': ' + mensaje);
+  const url = 'https://wa.me/' + (C.whatsapp || '527551363231') + '?text=' + encodeURIComponent(lineas.join('\n'));
+  window.open(url, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>

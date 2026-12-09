@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Casa Akaw · Admin</title>
+<link rel="stylesheet" href="fonts.css?v=202611242027">
+<style>
+:root{--arena:#F3EBDD;--arena-b:#EADFCB;--papel:#FBF7F0;--tinta:#1C2724;--gris:#5E6A64;--oceano:#0F5E63;--terra:#C9653B;--palma:#2F5D45;--linea:rgba(28,39,36,.12);
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter','Helvetica Neue',Arial,sans-serif;
+  --c-web:#2F7D4F;--c-pend:#E0A526;--c-manual:#0F5E63;--c-airbnb:#E0565B;--c-booking:#2A4FA0;--c-cerrado:#8A8F8C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--papel);color:var(--tinta);font:15px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15}
+.envoltura{max-width:1240px;margin:0 auto;padding:0 16px}
+header.barra{position:sticky;top:0;z-index:5;background:var(--tinta);color:#fff}
+header.barra .envoltura{display:flex;align-items:center;gap:16px;min-height:58px;flex-wrap:wrap}
+header.barra h1{font-size:20px}
+header.barra .quien{margin-left:auto;font-size:13px;opacity:.75}
+header.barra button{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+nav.pestanas{display:flex;gap:4px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--linea)}
+nav.pestanas button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--gris)}
+nav.pestanas button.on{background:var(--tinta);color:#fff}
+.aviso{background:#FFF4D6;border:1px solid #F0D38A;border-radius:12px;padding:10px 14px;margin:14px 0;font-size:14px}
+.aviso.error{background:#FDE8E6;border-color:#F2B8B2}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.cifra{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 14px}
+.cifra b{display:block;font:700 24px var(--serif)}
+.cifra span{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+section.panel{display:none;padding:8px 0 60px}
+section.panel.on{display:block}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.boton{background:var(--terra);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer}
+.boton.sec{background:#fff;color:var(--tinta);border:1px solid var(--linea)}
+.boton.peligro{background:#B3392F}
+.boton:disabled{opacity:.5;cursor:default}
+label.campo{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.03em}
+label.campo input,label.campo select,label.campo textarea{text-transform:none;letter-spacing:0;font-weight:400;color:var(--tinta);font-size:15px;border:1px solid var(--linea);background:#fff;border-radius:10px;padding:9px 10px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:16px;margin:12px 0}
+/* calendario */
+.cal{overflow-x:auto;background:#fff;border:1px solid var(--linea);border-radius:14px}
+.cal table{border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed}
+.cal th,.cal td{border-bottom:1px solid var(--linea);height:34px;min-width:30px;text-align:center;padding:0}
+.cal th.u{position:sticky;left:0;z-index:2;background:#fff;text-align:left;padding:0 10px;min-width:130px;white-space:nowrap;font-weight:600;border-right:1px solid var(--linea)}
+.cal th.u small{display:block;font-weight:400;color:var(--gris);font-size:10px}
+.cal thead th{position:sticky;top:0;background:var(--arena);font-weight:600;font-size:11px;line-height:1.1;z-index:1}
+.cal thead th.u{z-index:3;background:var(--arena)}
+.cal thead th.hoy{background:var(--tinta);color:#fff}
+.cal thead th.finde{background:var(--arena-b)}
+.cal td.ocup{cursor:pointer;color:#fff;font-weight:600;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}
+.cal td.ini{border-top-left-radius:8px;border-bottom-left-radius:8px}
+.cal td.fin{border-top-right-radius:8px;border-bottom-right-radius:8px}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--gris);margin:10px 0}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+/* listas */
+table.lista{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;font-size:14px}
+table.lista th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--gris);background:var(--arena);padding:9px 10px}
+table.lista td{padding:10px;border-top:1px solid var(--linea);vertical-align:top}
+table.lista tr.clic{cursor:pointer}
+table.lista tr.clic:hover td{background:#FBF4E8}
+.pastilla{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.muted{color:var(--gris)}
+.chico{font-size:12px}
+@media (max-width:760px){.ocultar-movil{display:none}}
+/* ventana */
+.capa{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:20;align-items:flex-end;justify-content:center}
+.capa.on{display:flex}
+.ventana{background:var(--papel);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px 28px}
+@media (min-width:700px){.capa{align-items:center}.ventana{border-radius:20px}}
+.det{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0;font-size:14px}
+.det dt{color:var(--gris)}
+.det dd{font-weight:600}
+/* entrada */
+.entrar{max-width:380px;margin:12vh auto;padding:0 16px}
+.entrar h1{font-size:30px;margin-bottom:6px}
+.entrar .tarjeta{display:flex;flex-direction:column;gap:12px}
+.tarifas td,.tarifas th{text-align:right}
+.tarifas td:first-child,.tarifas th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="capa" id="capa"><div class="ventana" id="ventana"></div></div>
+<script src="config.js?v=202611242027"></script>
+<script>
+// Casa Akaw · admin (25-nov-2026). Entra con un código al correo (Supabase Auth); todo lo demás
+// pasa por la función `akaw` (rutas /admin/*), que revisa que el correo esté en akaw_admins.
+// ?muestra=1 enseña la página con datos inventados para revisar el diseño (no toca nada real).
+(() => {
+  const C = window.AKAW, A = C.admin || {};
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MUESTRA = new URLSearchParams(location.search).has('muestra');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dinero = (n) => new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(+n || 0);
+  const sumar = (iso, d) => { const x = new Date(iso + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + d); return x.toISOString().slice(0, 10); };
+  const noches = (a, b) => Math.round((Date.parse(b + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5);
+  const fecha = (d, o = { day: 'numeric', month: 'short' }) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-MX', { timeZone: 'UTC', ...o });
+  const NOMBRE_VAR = { 'single': 'Single', 'single-ac': 'Single con aire', 'luxury': 'Luxury', 'luxury-ac': 'Luxury con aire', 'double': 'Double' };
+  const COLOR = { web: 'var(--c-web)', pendiente: 'var(--c-pend)', manual: 'var(--c-manual)', whatsapp: 'var(--c-manual)', otro: 'var(--c-manual)', airbnb: 'var(--c-airbnb)', booking: 'var(--c-booking)', cerrado: 'var(--c-cerrado)' };
+  const ORIGEN = { web: 'Web', manual: 'Manual', whatsapp: 'WhatsApp', airbnb: 'Airbnb', booking: 'Booking', otro: 'Otro' };
+  const ESTADO = { pendiente: ['Pagando', 'var(--c-pend)'], confirmada: ['Confirmada', 'var(--c-web)'], cancelada: ['Cancelada', '#8A8F8C'], expirada: ['No pagó', '#B9BDBB'] };
+
+  // ------------------------------------------------------------ sesión (Supabase Auth por código)
+  const GUARDA = 'akaw-admin-sesion';
+  let sesion = null;
+  try { sesion = JSON.parse(localStorage.getItem(GUARDA) || 'null'); } catch {}
+  const guardar = (s) => { sesion = s; try { s ? localStorage.setItem(GUARDA, JSON.stringify(s)) : localStorage.removeItem(GUARDA); } catch {} };
+  async function auth(ruta, cuerpo) {
+    const r = await fetch(`${A.supabase}/auth/v1/${ruta}`, { method: 'POST', headers: { apikey: A.llave, 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.error_description || j.message || 'No se pudo');
+    return j;
+  }
+  const deSupabase = (j) => ({ access: j.access_token, refresh: j.refresh_token, vence: Date.now() + (j.expires_in - 60) * 1000, email: j.user?.email });
+  async function token() {
+    if (!sesion) throw new Error('sin sesión');
+    if (Date.now() > sesion.vence) guardar({ ...deSupabase(await auth('token?grant_type=refresh_token', { refresh_token: sesion.refresh })), email: sesion.email });
+    return sesion.access;
+  }
+  async function api(ruta, opc = {}) {
+    if (MUESTRA) return muestra(ruta, opc);
+    const r = await fetch(`${A.api}/admin${ruta}`, { method: opc.method || (opc.body ? 'POST' : 'GET'), headers: { Authorization: `Bearer ${await token()}`, 'Content-Type': 'application/json' }, body: opc.body ? JSON.stringify(opc.body) : undefined });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { guardar(null); pintar(); throw new Error('Tu sesión venció, vuelve a entrar.'); }
+    if (!r.ok) throw new Error(j.error === 'sin permiso' ? 'Este correo no tiene permiso para el admin.' : j.error || 'Algo falló');
+    return j;
+  }
+
+  // ------------------------------------------------------------ estado
+  const E = { pestana: 'calendario', desde: null, datos: null, error: '' };
+  try { E.pestana = sessionStorage.getItem('akaw-admin-pestana') || 'calendario'; } catch {}
+
+  async function cargar() {
+    try {
+      const q = E.desde ? `?desde=${E.desde}&hasta=${sumar(E.desde, 45)}` : '';
+      E.datos = await api('/resumen' + q); E.desde = E.datos.desde; E.error = '';
+    } catch (e) { E.error = e.message; }
+    pintar();
+  }
+
+  // ------------------------------------------------------------ pintar
+  function pintar() {
+    const app = $('#app');
+    if (!MUESTRA && (!A.supabase || !A.api)) { app.innerHTML = `<div class="entrar"><h1>Casa Akaw</h1><div class="aviso">El admin todavía no está conectado a la base de datos de reservas.</div></div>`; return; }
+    if (!MUESTRA && !sesion) return pintarEntrar();
+    if (!E.datos) { app.innerHTML = `<div class="entrar"><p class="muted">Cargando…</p>${E.error ? `<div class="aviso error">${esc(E.error)}</div>` : ''}</div>`; return; }
+    const D = E.datos;
+    app.innerHTML = `
+      <header class="barra"><div class="envoltura"><h1>Casa Akaw · Admin</h1><span class="quien">${esc(MUESTRA ? 'Vista de muestra · datos inventados' : D.quien)}</span>${MUESTRA ? '' : '<button id="salir">Salir</button>'}</div></header>
+      <div class="envoltura">
+        ${MUESTRA ? '<div class="aviso">Esto es una muestra con reservas inventadas para ver cómo se verá el admin.</div>' : ''}
+        ${!D.stripe ? '<div class="aviso">Stripe todavía no está conectado: la web no puede cobrar. Puedes apuntar reservas a mano.</div>' : ''}
+        ${E.error ? `<div class="aviso error">${esc(E.error)}</div>` : ''}
+        ${cifras(D)}
+        <nav class="pestanas">${[['calendario', 'Calendario'], ['reservas', 'Reservas'], ['nueva', 'Nueva reserva'], ['externos', 'Airbnb y Booking'], ['shacks', 'Shacks'], ['tarifas', 'Tarifas']]
+          .map(([k, t]) => `<button data-p="${k}" class="${E.pestana === k ? 'on' : ''}">${t}</button>`).join('')}</nav>
+        <section class="panel ${E.pestana === 'calendario' ? 'on' : ''}">${pCalendario(D)}</section>
+        <section class="panel ${E.pestana === 'reservas' ? 'on' : ''}">${pReservas(D)}</section>
+        <section class="panel ${E.pestana === 'nueva' ? 'on' : ''}">${pNueva(D)}</section>
+        <section class="panel ${E.pestana === 'externos' ? 'on' : ''}">${pExternos(D)}</section>
+        <section class="panel ${E.pestana === 'shacks' ? 'on' : ''}">${pShacks(D)}</section>
+        <section class="panel ${E.pestana === 'tarifas' ? 'on' : ''}">${pTarifas()}</section>
+      </div>`;
+    $$('nav.pestanas button').forEach((b) => b.onclick = () => { E.pestana = b.dataset.p; try { sessionStorage.setItem('akaw-admin-pestana', E.pestana); } catch {} pintar(); });
+    $('#salir') && ($('#salir').onclick = () => { guardar(null); E.datos = null; pintar(); });
+    conectar(D);
+  }
+
+  function pintarEntrar(paso = 1, email = '') {
+    $('#app').innerHTML = `<div class="entrar"><h1>Casa Akaw</h1><p class="muted">Admin de reservas</p>
+      <div class="tarjeta">${paso === 1
+        ? `<label class="campo">Tu correo<input id="e-correo" type="email" autocomplete="email" value="${esc(email)}"></label><button class="boton" id="e-ir">Mandarme un código</button>`
+        : `<p>Te mandamos un código de 6 dígitos a <b>${esc(email)}</b>.</p><label class="campo">Código<input id="e-codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></label><button class="boton" id="e-ir">Entrar</button><button class="boton sec" id="e-otro">Usar otro correo</button>`}
+        <p class="aviso error" id="e-error" style="display:none"></p></div></div>`;
+    const err = (m) => { const e = $('#e-error'); e.textContent = m; e.style.display = 'block'; };
+    if (paso === 1) $('#e-ir').onclick = async () => {
+      const em = $('#e-correo').value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return err('Escribe un correo válido.');
+      $('#e-ir').disabled = true;
+      try { await auth('otp', { email: em, create_user: false }); pintarEntrar(2, em); } catch (e) { $('#e-ir').disabled = false; err('Ese correo no tiene acceso o no se pudo mandar el código.'); }
+    };
+    else {
+      $('#e-otro').onclick = () => pintarEntrar(1, email);
+      $('#e-ir').onclick = async () => {
+        $('#e-ir').disabled = true;
+        try { guardar(deSupabase(await auth('verify', { type: 'email', email, token: $('#e-codigo').value.trim() }))); cargar(); }
+        catch (e) { $('#e-ir').disabled = false; err('Código incorrecto o vencido.'); }
+      };
+    }
+  }
+
+  const activas = (D) => D.reservas.filter((r) => r.estado === 'confirmada' || (r.estado === 'pendiente' && (!r.expira || r.expira > new Date().toISOString())));
+  function cifras(D) {
+    const hoy = D.hoy, act = activas(D), u = D.unidades.filter((x) => x.activa).length || 1;
+    const ocupadoEn = (d) => new Set([...act.filter((r) => r.check_in <= d && r.check_out > d).map((r) => r.unidad_id), ...D.bloqueos.filter((b) => b.desde <= d && b.hasta > d).map((b) => b.unidad_id)]).size;
+    let noc = 0; for (let i = 0; i < 30; i++) noc += ocupadoEn(sumar(hoy, i));
+    const mes = hoy.slice(0, 7), conf = D.reservas.filter((r) => r.estado === 'confirmada');
+    const ingresos = conf.filter((r) => r.check_in.slice(0, 7) === mes).reduce((a, r) => a + +r.total, 0);
+    const porCobrar = conf.filter((r) => !r.saldo_pagado && r.check_out >= hoy).reduce((a, r) => a + +r.saldo, 0);
+    return `<div class="cifras">
+      <div class="cifra"><span>Llegan hoy</span><b>${act.filter((r) => r.check_in === hoy).length}</b></div>
+      <div class="cifra"><span>Salen hoy</span><b>${act.filter((r) => r.check_out === hoy).length}</b></div>
+      <div class="cifra"><span>Ocupados hoy</span><b>${ocupadoEn(hoy)} / ${u}</b></div>
+      <div class="cifra"><span>Ocupación 30 días</span><b>${Math.round(noc / (u * 30) * 100)}%</b></div>
+      <div class="cifra"><span>Ventas del mes</span><b>${dinero(ingresos)}</b></div>
+      <div class="cifra"><span>Saldos por cobrar</span><b>${dinero(porCobrar)}</b></div></div>`;
+  }
+
+  function pCalendario(D) {
+    const dias = Array.from({ length: 45 }, (_, i) => sumar(D.desde, i)), act = activas(D);
+    const filas = D.unidades.map((u) => {
+      const celdas = []; let i = 0;
+      while (i < dias.length) {
+        const d = dias[i];
+        const r = act.find((x) => x.unidad_id === u.id && x.check_in <= d && x.check_out > d);
+        const b = !r && D.bloqueos.find((x) => x.unidad_id === u.id && x.desde <= d && x.hasta > d);
+        if (!r && !b) { celdas.push(`<td></td>`); i++; continue; }
+        const fin = r ? r.check_out : b.hasta, ini = r ? r.check_in : b.desde;
+        let span = 0; while (i + span < dias.length && dias[i + span] < fin) span++;
+        const color = r ? (r.estado === 'pendiente' ? COLOR.pendiente : COLOR[r.origen] || COLOR.manual) : (b.origen === 'manual' ? COLOR.cerrado : COLOR[b.origen] || COLOR.cerrado);
+        const txt = r ? r.nombre : (b.origen === 'manual' ? (b.resumen || 'Cerrado') : ORIGEN[b.origen] || b.origen);
+        celdas.push(`<td colspan="${span}" class="ocup ${ini >= dias[0] ? 'ini' : ''} ${fin <= sumar(dias[dias.length - 1], 1) ? 'fin' : ''}" style="background:${color}" data-${r ? 'r' : 'b'}="${r ? r.id : b.id}" title="${esc(txt)}">${esc(txt)}</td>`);
+        i += span;
+      }
+      return `<tr><th class="u" style="${u.activa ? '' : 'opacity:.45'}">${esc(u.nombre)}<small>${NOMBRE_VAR[u.variante]}</small></th>${celdas.join('')}</tr>`;
+    }).join('');
+    const cab = dias.map((d) => { const x = new Date(d + 'T12:00:00Z'), w = x.getUTCDay();
+      return `<th class="${d === D.hoy ? 'hoy' : w === 0 || w === 6 ? 'finde' : ''}">${'DLMMJVS'[w]}<br>${x.getUTCDate()}</th>`; }).join('');
+    return `<div class="fila"><button class="boton sec" id="c-ant">← Antes</button><button class="boton sec" id="c-hoy">Hoy</button><button class="boton sec" id="c-sig">Después →</button>
+        <b style="margin-left:8px">${fecha(dias[0], { day: 'numeric', month: 'long' })} – ${fecha(dias[44], { day: 'numeric', month: 'long', year: 'numeric' })}</b></div>
+      <div class="leyenda"><span><i style="background:var(--c-web)"></i>Web pagada</span><span><i style="background:var(--c-pend)"></i>Pagando ahora</span><span><i style="background:var(--c-manual)"></i>Manual / WhatsApp</span><span><i style="background:var(--c-airbnb)"></i>Airbnb</span><span><i style="background:var(--c-booking)"></i>Booking</span><span><i style="background:var(--c-cerrado)"></i>Cerrado</span></div>
+      <div class="cal"><table style="width:${140 + dias.length * 32}px"><colgroup><col style="width:140px">${dias.map(() => '<col style="width:32px">').join('')}</colgroup><thead><tr><th class="u">Shack</th>${cab}</tr></thead><tbody>${filas}</tbody></table></div>
+      <p class="muted chico" style="margin-top:8px">Toca una reserva para ver los detalles. La última noche es el día anterior a la salida.</p>`;
+  }
+
+  function filaReserva(r, D) {
+    const u = D.unidades.find((x) => x.id === r.unidad_id), [et, col] = ESTADO[r.estado] || [r.estado, '#999'];
+    return `<tr class="clic" data-r="${r.id}"><td><span class="pastilla" style="background:${col}">${et}</span><div class="chico muted" style="margin-top:4px">${esc(r.ref)}</div></td>
+      <td><b>${esc(r.nombre)}</b><div class="chico muted">${ORIGEN[r.origen] || r.origen} · ${r.huespedes} huésp.</div></td>
+      <td>${fecha(r.check_in)} → ${fecha(r.check_out)}<div class="chico muted">${noches(r.check_in, r.check_out)} noches</div></td>
+      <td class="ocultar-movil">${esc(u ? u.nombre : '')}</td>
+      <td class="num">${dinero(r.total)}<div class="chico muted">${r.saldo > 0 && !r.saldo_pagado ? `saldo ${dinero(r.saldo)}` : 'pagado'}</div></td></tr>`;
+  }
+  function pReservas(D) {
+    const vistas = new Map([...D.recientes, ...D.reservas].map((r) => [r.id, r]));
+    const todas = [...vistas.values()];
+    const prox = todas.filter((r) => r.check_out >= D.hoy && ['confirmada', 'pendiente'].includes(r.estado)).sort((a, b) => a.check_in.localeCompare(b.check_in));
+    const rec = [...D.recientes].sort((a, b) => b.creada.localeCompare(a.creada));
+    const tabla = (lista, vacio) => lista.length ? `<table class="lista"><thead><tr><th>Estado</th><th>Huésped</th><th>Fechas</th><th class="ocultar-movil">Shack</th><th class="num">Total</th></tr></thead><tbody>${lista.map((r) => filaReserva(r, D)).join('')}</tbody></table>` : `<p class="muted">${vacio}</p>`;
+    return `<h2 style="margin:14px 0 10px">Próximas</h2>${tabla(prox, 'No hay reservas próximas.')}<h2 style="margin:26px 0 10px">Últimas que entraron</h2>${tabla(rec, 'Todavía no hay reservas.')}`;
+  }
+
+  const opcionesShack = (D, sel) => D.unidades.filter((u) => u.activa || u.id === sel).map((u) => `<option value="${u.id}" ${u.id === sel ? 'selected' : ''}>${esc(u.nombre)} · ${NOMBRE_VAR[u.variante]}</option>`).join('');
+  function pNueva(D) {
+    const hoy = D.hoy;
+    return `<div class="tarjeta"><h2>Apuntar una reserva</h2><p class="muted chico">Para reservas por WhatsApp, teléfono o en persona. El precio se calcula solo con el tarifario; lo puedes cambiar.</p>
+      <div class="rejilla" style="margin-top:12px">
+        <label class="campo">Shack<select id="n-u">${opcionesShack(D)}</select></label>
+        <label class="campo">Llegada<input type="date" id="n-in" value="${hoy}"></label>
+        <label class="campo">Salida<input type="date" id="n-out" value="${sumar(hoy, 3)}"></label>
+        <label class="campo">Huéspedes<input type="number" id="n-h" min="1" max="4" value="2"></label>
+        <label class="campo">Nombre<input id="n-nombre"></label>
+        <label class="campo">WhatsApp / teléfono<input id="n-tel" type="tel"></label>
+        <label class="campo">Correo<input id="n-email" type="email"></label>
+        <label class="campo">Cómo llegó<select id="n-origen"><option value="whatsapp">WhatsApp</option><option value="manual">Teléfono / en persona</option><option value="airbnb">Airbnb</option><option value="booking">Booking</option><option value="otro">Otro</option></select></label>
+        <label class="campo">Total con IVA<input id="n-total" inputmode="numeric"></label>
+        <label class="campo">Ya pagó<input id="n-pagado" inputmode="numeric" value="0"></label>
+      </div>
+      <p class="muted" id="n-cot" style="margin:10px 0"></p>
+      <label class="campo">Nota interna (solo la ven ustedes)<textarea id="n-nota" rows="2"></textarea></label>
+      <div class="fila"><button class="boton" id="n-ir">Guardar reserva</button><span id="n-msg"></span></div></div>
+    <div class="tarjeta"><h2>Cerrar fechas</h2><p class="muted chico">Para mantenimiento o uso propio: el shack no se podrá reservar en esas fechas.</p>
+      <div class="rejilla" style="margin-top:12px">
+        <label class="campo">Shack<select id="b-u">${opcionesShack(D)}</select></label>
+        <label class="campo">Desde<input type="date" id="b-in" value="${hoy}"></label>
+        <label class="campo">Hasta (día que se abre)<input type="date" id="b-out" value="${sumar(hoy, 1)}"></label>
+        <label class="campo">Motivo<input id="b-motivo" placeholder="Mantenimiento"></label>
+      </div><div class="fila"><button class="boton sec" id="b-ir">Cerrar fechas</button><span id="b-msg"></span></div></div>`;
+  }
+
+  function pExternos(D) {
+    const filas = D.unidades.map((u) => {
+      const cals = D.calendarios.filter((c) => c.unidad_id === u.id);
+      const exp = `${D.ical}${u.ical_token}.ics`;
+      return `<tr><td><b>${esc(u.nombre)}</b><div class="chico muted">${NOMBRE_VAR[u.variante]}</div></td>
+        <td>${cals.map((c) => `<div style="margin-bottom:6px"><span class="pastilla" style="background:${COLOR[c.origen] || '#666'}">${ORIGEN[c.origen] || c.origen}</span>
+            <span class="chico ${c.ultimo_error ? '' : 'muted'}" style="${c.ultimo_error ? 'color:#B3392F' : ''}">${c.ultimo_error ? 'Error: ' + esc(c.ultimo_error) : c.ultimo_ok ? 'Al día ' + new Date(c.ultimo_ok).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' }) : 'Sin leer'}</span>
+            <button class="boton sec chico" style="padding:2px 9px" data-quitar-cal="${c.id}">Quitar</button></div>`).join('') || '<span class="muted chico">Sin conectar</span>'}</td>
+        <td><button class="boton sec chico" style="padding:4px 10px" data-copiar="${esc(exp)}">Copiar link para Airbnb/Booking</button></td></tr>`;
+    }).join('');
+    return `<div class="tarjeta"><h2>Conectar un calendario</h2>
+      <p class="muted chico">Pega el link de exportar calendario (iCal) de Airbnb o Booking de ese shack. Las fechas ocupadas allá se cierran aquí y en la web. Se revisa cada 15 minutos.</p>
+      <div class="rejilla" style="margin-top:12px"><label class="campo">Shack<select id="x-u">${opcionesShack(D)}</select></label>
+        <label class="campo">De dónde<select id="x-origen"><option value="airbnb">Airbnb</option><option value="booking">Booking</option><option value="otro">Otro</option></select></label>
+        <label class="campo" style="grid-column:span 2">Link (.ics)<input id="x-url" placeholder="https://www.airbnb.com/calendar/ical/…"></label></div>
+      <div class="fila"><button class="boton" id="x-ir">Conectar</button><button class="boton sec" id="x-sync">Revisar todos ahora</button><span id="x-msg"></span></div></div>
+      <p class="muted chico" style="margin:8px 0 12px">Y al revés: copia el link de cada shack y pégalo en Airbnb (Calendario → Disponibilidad → Conectar calendarios → Importar) para que las reservas de la web se cierren allá.</p>
+      <table class="lista"><thead><tr><th>Shack</th><th>Calendarios conectados</th><th></th></tr></thead><tbody>${filas}</tbody></table>`;
+  }
+
+  function pShacks(D) {
+    return `<p class="muted chico" style="margin:12px 0">Cambia el nombre para que coincida con la puerta (por ejemplo A7) o apaga un shack para que no se pueda reservar.</p>
+      <table class="lista"><thead><tr><th>Nombre</th><th>Tipo</th><th></th></tr></thead><tbody>${D.unidades.map((u) => `<tr>
+        <td><input value="${esc(u.nombre)}" data-nombre="${u.id}" style="border:1px solid var(--linea);border-radius:8px;padding:6px 8px;width:100%;max-width:200px"></td>
+        <td>${NOMBRE_VAR[u.variante]}</td>
+        <td class="num"><button class="boton sec chico" style="padding:4px 10px" data-activa="${u.id}" data-v="${u.activa ? 0 : 1}">${u.activa ? 'Apagar' : 'Prender'}</button></td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function pTarifas() {
+    const T = C.tarifas, tramos = ['1-6 noches', '7-20', '21-30', '31+'], temps = [['baja', 'Baja · ago-oct'], ['alta', 'Alta · may-jul y nov'], ['pico', 'Pico · dic-abr']];
+    return temps.map(([k, t]) => `<h3 style="margin:18px 0 8px">${t}</h3><table class="lista tarifas"><thead><tr><th>Shack</th>${tramos.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>
+      ${Object.keys(T).map((v) => `<tr><td>${NOMBRE_VAR[v]}</td>${T[v][k].map((n) => `<td class="num">${dinero(n)}</td>`).join('')}</tr>`).join('')}</tbody></table>`).join('') +
+      `<p class="muted chico" style="margin-top:12px">MXN por noche, más IVA del 16 %. Navidad, Año Nuevo y Semana Santa: tarifa base de pico, sin descuento (${C.premium.map(([a, b]) => `${fecha(a)} – ${fecha(sumar(b, -1))}`).join(' y ')}, provisionales).</p>`;
+  }
+
+  // ------------------------------------------------------------ acciones
+  function conectar(D) {
+    $('#c-ant') && ($('#c-ant').onclick = () => { E.desde = sumar(E.desde, -30); cargar(); });
+    $('#c-sig') && ($('#c-sig').onclick = () => { E.desde = sumar(E.desde, 30); cargar(); });
+    $('#c-hoy') && ($('#c-hoy').onclick = () => { E.desde = sumar(D.hoy, -7); cargar(); });
+    $$('[data-r]').forEach((el) => el.onclick = () => verReserva(el.dataset.r));
+    $$('td[data-b]').forEach((el) => el.onclick = () => verBloqueo(+el.dataset.b));
+    // nueva reserva: cotiza solo
+    const cot = async () => {
+      const u = D.unidades.find((x) => x.id === +$('#n-u').value), a = $('#n-in').value, b = $('#n-out').value;
+      if (!u || !a || !b || b <= a) { $('#n-cot').textContent = 'Elige fechas válidas.'; return; }
+      try { const c = await api('/cotizar', { body: { variante: u.variante, check_in: a, check_out: b } });
+        $('#n-total').value = c.total;
+        $('#n-cot').innerHTML = `${c.noches} noches · tarifa ${dinero(c.subtotal)}${c.descuento ? ` (descuento ${dinero(c.descuento)})` : ''} + IVA ${dinero(c.iva)} = <b>${dinero(c.total)}</b>`;
+      } catch (e) { $('#n-cot').textContent = e.message; }
+    };
+    if ($('#n-u')) { ['#n-u', '#n-in', '#n-out'].forEach((s) => $(s).onchange = cot); cot(); }
+    $('#n-ir') && ($('#n-ir').onclick = async () => {
+      const msg = $('#n-msg'); if (!$('#n-nombre').value.trim()) { msg.textContent = 'Falta el nombre.'; return; }
+      $('#n-ir').disabled = true;
+      try {
+        const r = await api('/reserva', { body: { unidad_id: +$('#n-u').value, check_in: $('#n-in').value, check_out: $('#n-out').value, huespedes: +$('#n-h').value, nombre: $('#n-nombre').value,
+          telefono: $('#n-tel').value, email: $('#n-email').value, origen: $('#n-origen').value, total: $('#n-total').value, pagado: $('#n-pagado').value, nota_interna: $('#n-nota').value } });
+        msg.textContent = `Guardada: ${r.ref}`; E.pestana = 'calendario'; cargar();
+      } catch (e) { msg.textContent = e.message; $('#n-ir').disabled = false; }
+    });
+    $('#b-ir') && ($('#b-ir').onclick = async () => {
+      try { await api('/bloqueo', { body: { unidad_id: +$('#b-u').value, desde: $('#b-in').value, hasta: $('#b-out').value, resumen: $('#b-motivo').value } }); E.pestana = 'calendario'; cargar(); }
+      catch (e) { $('#b-msg').textContent = e.message; }
+    });
+    $('#x-ir') && ($('#x-ir').onclick = async () => {
+      $('#x-msg').textContent = 'Conectando…';
+      try { await api('/calendario', { body: { unidad_id: +$('#x-u').value, origen: $('#x-origen').value, url: $('#x-url').value.trim() } }); cargar(); }
+      catch (e) { $('#x-msg').textContent = e.message; }
+    });
+    $('#x-sync') && ($('#x-sync').onclick = async () => { $('#x-msg').textContent = 'Revisando…'; try { await api('/sync', { body: {} }); cargar(); } catch (e) { $('#x-msg').textContent = e.message; } });
+    $$('[data-quitar-cal]').forEach((b) => b.onclick = async () => { if (confirm('¿Quitar este calendario? Sus fechas se liberan aquí.')) { await api(`/calendario/${b.dataset.quitarCal}`, { method: 'DELETE' }).catch((e) => alert(e.message)); cargar(); } });
+    $$('[data-copiar]').forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.copiar).then(() => { b.textContent = '¡Copiado!'; }, () => prompt('Copia este link:', b.dataset.copiar)); });
+    $$('[data-nombre]').forEach((i) => i.onchange = async () => { await api(`/unidad/${i.dataset.nombre}`, { body: { nombre: i.value } }).catch((e) => alert(e.message)); cargar(); });
+    $$('[data-activa]').forEach((b) => b.onclick = async () => { await api(`/unidad/${b.dataset.activa}`, { body: { activa: b.dataset.v === '1' } }).catch((e) => alert(e.message)); cargar(); });
+  }
+
+  const ventana = (html) => { $('#ventana').innerHTML = html; $('#capa').classList.add('on'); };
+  const cerrar = () => $('#capa').classList.remove('on');
+  $('#capa').onclick = (e) => { if (e.target.id === 'capa') cerrar(); };
+
+  function verReserva(id) {
+    const D = E.datos, r = [...D.reservas, ...D.recientes].find((x) => x.id === id); if (!r) return;
+    const u = D.unidades.find((x) => x.id === r.unidad_id), [et, col] = ESTADO[r.estado] || [r.estado, '#999'];
+    const tel = (r.telefono || '').replace(/[^\d]/g, '');
+    ventana(`<div class="fila" style="justify-content:space-between;margin-top:0"><h2>${esc(r.nombre)}</h2><span class="pastilla" style="background:${col}">${et}</span></div>
+      <dl class="det"><dt>Reserva</dt><dd>${esc(r.ref)} · ${ORIGEN[r.origen] || r.origen}</dd>
+        <dt>Shack</dt><dd>${esc(u ? u.nombre : '')} · ${NOMBRE_VAR[r.variante]}</dd>
+        <dt>Fechas</dt><dd>${fecha(r.check_in, { weekday: 'short', day: 'numeric', month: 'short' })} → ${fecha(r.check_out, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} (${noches(r.check_in, r.check_out)} noches)</dd>
+        <dt>Huéspedes</dt><dd>${r.huespedes}${r.hora_llegada ? ` · llega ${esc(r.hora_llegada)}` : ''}</dd>
+        <dt>Contacto</dt><dd>${r.telefono ? `<a href="https://wa.me/${tel}" target="_blank" rel="noopener">${esc(r.telefono)}</a>` : '—'}${r.email ? `<br><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ''}${r.pais ? `<br>${esc(r.pais)}` : ''}</dd>
+        <dt>Total</dt><dd>${dinero(r.total)} <span class="muted chico">IVA incluido${+r.descuento > 0 ? ` · descuento ${dinero(r.descuento)}` : ''}</span></dd>
+        <dt>Pagado</dt><dd>${dinero((r.anticipo_pagado ? +r.anticipo : 0) + (r.saldo_pagado ? +r.saldo : 0))}</dd>
+        <dt>Saldo</dt><dd>${+r.saldo > 0 ? (r.saldo_pagado ? `${dinero(r.saldo)} · pagado` : `${dinero(r.saldo)}${r.fecha_saldo ? ` · se cobra solo el ${fecha(r.fecha_saldo)}` : ''}${r.saldo_fallido ? ' · <b style="color:#B3392F">no pasó la tarjeta</b>' : ''}`) : 'Nada'}</dd>
+        ${r.notas ? `<dt>Notas del huésped</dt><dd style="font-weight:400">${esc(r.notas)}</dd>` : ''}</dl>
+      <label class="campo">Nota interna<textarea id="v-nota" rows="2">${esc(r.nota_interna || '')}</textarea></label>
+      <label class="campo" style="margin-top:10px">Mover a otro shack<select id="v-u">${opcionesShack(D, r.unidad_id)}</select></label>
+      <div class="fila" style="margin-top:14px">
+        <button class="boton" id="v-guardar">Guardar</button>
+        ${+r.saldo > 0 && !r.saldo_pagado && r.estado === 'confirmada' ? '<button class="boton sec" id="v-saldo">Marcar saldo pagado</button>' : ''}
+        ${r.estado === 'pendiente' ? '<button class="boton sec" id="v-conf">Confirmar</button>' : ''}
+        ${['confirmada', 'pendiente'].includes(r.estado) ? '<button class="boton peligro" id="v-cancelar">Cancelar reserva</button>' : ''}
+        <button class="boton sec" id="v-cerrar">Cerrar</button></div>
+      ${r.stripe_pi_anticipo ? '<p class="muted chico">Los reembolsos se hacen desde Stripe.</p>' : ''}<p class="aviso error" id="v-err" style="display:none"></p>`);
+    const hacer = async (cuerpo, pregunta) => {
+      if (pregunta && !confirm(pregunta)) return;
+      try { await api(`/reserva/${r.id}`, { body: cuerpo }); cerrar(); cargar(); } catch (e) { const x = $('#v-err'); x.textContent = e.message; x.style.display = 'block'; }
+    };
+    $('#v-cerrar').onclick = cerrar;
+    $('#v-guardar').onclick = () => hacer({ nota_interna: $('#v-nota').value, ...(+$('#v-u').value !== r.unidad_id ? { unidad_id: +$('#v-u').value } : {}) });
+    $('#v-saldo') && ($('#v-saldo').onclick = () => hacer({ saldo_pagado: true }, '¿Confirmas que ya pagó el saldo?'));
+    $('#v-conf') && ($('#v-conf').onclick = () => hacer({ estado: 'confirmada' }));
+    $('#v-cancelar') && ($('#v-cancelar').onclick = () => hacer({ estado: 'cancelada' }, '¿Cancelar esta reserva? Las fechas quedan libres. Si hay que devolver dinero, se hace en Stripe.'));
+  }
+
+  function verBloqueo(id) {
+    const D = E.datos, b = D.bloqueos.find((x) => x.id === id); if (!b) return;
+    const u = D.unidades.find((x) => x.id === b.unidad_id);
+    ventana(`<h2>${b.origen === 'manual' ? 'Fechas cerradas' : `Ocupado en ${ORIGEN[b.origen] || b.origen}`}</h2>
+      <dl class="det"><dt>Shack</dt><dd>${esc(u ? u.nombre : '')}</dd><dt>Fechas</dt><dd>${fecha(b.desde)} → ${fecha(b.hasta)} (${noches(b.desde, b.hasta)} noches)</dd><dt>Detalle</dt><dd>${esc(b.resumen || '—')}</dd></dl>
+      ${b.origen === 'manual' ? '' : '<p class="muted chico">Viene del calendario de ' + (ORIGEN[b.origen] || b.origen) + '. Los datos del huésped están allá.</p>'}
+      <div class="fila">${b.origen === 'manual' ? '<button class="boton peligro" id="v-abrir">Abrir fechas</button>' : ''}<button class="boton sec" id="v-cerrar">Cerrar</button></div>`);
+    $('#v-cerrar').onclick = cerrar;
+    $('#v-abrir') && ($('#v-abrir').onclick = async () => { await api(`/bloqueo/${b.id}`, { method: 'DELETE' }).catch((e) => alert(e.message)); cerrar(); cargar(); });
+  }
+
+  // ------------------------------------------------------------ muestra (?muestra=1): datos inventados
+  function muestra(ruta) {
+    const hoy = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10);
+    if (ruta.startsWith('/cotizar')) return Promise.resolve({ noches: 3, base: 3600, descuento: 0, subtotal: 3600, iva: 576, total: 4176 });
+    if (!ruta.startsWith('/resumen')) return Promise.reject(new Error('En la muestra no se guarda nada.'));
+    const vars = [['single-ac', 8], ['single', 4], ['luxury-ac', 1], ['luxury', 3], ['double', 2]];
+    let id = 0; const unidades = vars.flatMap(([v, n]) => Array.from({ length: n }, (_, i) => ({ id: ++id, variante: v, nombre: `${NOMBRE_VAR[v].replace(' con aire', ' A/C')} ${i + 1}`, orden: id, activa: true, ical_token: '00000000-0000-0000-0000-00000000000' + (id % 10) })));
+    const nom = ['Huésped Ejemplo A', 'Huésped Ejemplo B', 'Huésped Ejemplo C', 'Huésped Ejemplo D', 'Huésped Ejemplo E', 'Huésped Ejemplo F', 'Huésped Ejemplo G', 'Huésped Ejemplo H'];
+    const res = [[1, -3, 4, 'web'], [2, 0, 7, 'whatsapp'], [5, 2, 5, 'web'], [9, -1, 30, 'manual'], [13, 3, 3, 'web'], [14, 6, 10, 'whatsapp'], [17, 1, 4, 'web'], [3, 10, 2, 'web']].map(([u, a, n, o], i) => {
+      const un = unidades[u - 1], total = 1200 * n * 1.16;
+      return { id: 'r' + i, ref: 'AKW-EJEM' + i, unidad_id: u, variante: un.variante, check_in: sumar(hoy, a), check_out: sumar(hoy, a + n), huespedes: 2, estado: i === 7 ? 'pendiente' : 'confirmada', origen: o, nombre: nom[i], telefono: '+52 55 0000 000' + i, email: '', total, anticipo: Math.round(total * .5), saldo: total - Math.round(total * .5), anticipo_pagado: i !== 7, saldo_pagado: a < 0, fecha_saldo: sumar(hoy, a), descuento: 0, creada: new Date(Date.now() - i * 36e5).toISOString(), expira: i === 7 ? new Date(Date.now() + 9e5).toISOString() : null };
+    });
+    const bloqueos = [{ id: 1, unidad_id: 4, desde: sumar(hoy, 4), hasta: sumar(hoy, 9), origen: 'airbnb', resumen: 'Reserved' }, { id: 2, unidad_id: 15, desde: sumar(hoy, -2), hasta: sumar(hoy, 5), origen: 'booking', resumen: 'CLOSED - Not available' }, { id: 3, unidad_id: 18, desde: sumar(hoy, 12), hasta: sumar(hoy, 15), origen: 'manual', resumen: 'Mantenimiento' }];
+    return Promise.resolve({ hoy, desde: E.desde || sumar(hoy, -7), hasta: sumar(hoy, 45), unidades, reservas: res, recientes: res, bloqueos, calendarios: [{ id: 1, unidad_id: 4, origen: 'airbnb', ultimo_ok: new Date().toISOString() }, { id: 2, unidad_id: 15, origen: 'booking', ultimo_ok: new Date().toISOString() }], ical: 'https://ejemplo.supabase.co/functions/v1/akaw/ical/', quien: '', stripe: false });
+  }
+
+  if (MUESTRA || sesion) cargar(); else pintar();
+})();
+</script>
+</body>
+</html>

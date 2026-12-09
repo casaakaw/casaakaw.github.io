@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking confirmed · Casa Akaw</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css?v=202611242027">
+<style>
+:root{--arena:#F3EBDD;--papel:#FBF7F0;--tinta:#1C2724;--gris:#5E6A64;--oceano:#0F5E63;--terra:#C9653B;--linea:rgba(28,39,36,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--arena);color:var(--tinta);font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.caja{width:min(620px,100%);background:var(--papel);border-radius:28px;padding:44px 36px;box-shadow:0 30px 80px rgba(28,39,36,.12);text-align:center;animation:sube .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ok{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--oceano);display:flex;align-items:center;justify-content:center}
+.ok svg{width:38px;height:38px;stroke-dasharray:40;stroke-dashoffset:40;animation:traza .8s .3s forwards}
+@keyframes traza{to{stroke-dashoffset:0}}
+h1{font:700 40px 'Fraunces',serif;line-height:1.05}
+h1 em{font-style:italic;font-weight:500;color:var(--terra)}
+p{color:var(--gris);margin-top:12px}
+.det{text-align:left;margin:26px 0;background:var(--arena);border-radius:18px;padding:18px 20px}
+.det div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.det div b{font-weight:600}
+.det .hoy{color:var(--terra);font-weight:700}
+.boton{display:inline-flex;padding:14px 24px;border-radius:999px;background:var(--terra);color:#fff;font:600 15px 'Inter',sans-serif;text-decoration:none;margin:6px}
+.boton.sec{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.demo{display:none;margin-bottom:16px;font:600 12px 'Inter';background:var(--tinta);color:#fff;border-radius:999px;padding:6px 14px}
+</style>
+</head>
+<body>
+<div class="caja">
+  <span class="demo" id="demo">Demo mode · nothing was charged</span>
+  <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="titulo">Your shack is <em>booked.</em></h1>
+  <p id="sub">We sent the confirmation to your email. See you in La Saladita!</p>
+  <div class="det" id="det"></div>
+  <a class="boton" id="wa" target="_blank" rel="noopener">WhatsApp us</a><a class="boton sec" href="index.html" id="volver">Back to Casa Akaw</a>
+</div>
+<script src="config.js?v=202611242027"></script>
+<script>
+(async () => {
+  const C = window.AKAW, q = new URLSearchParams(location.search);
+  const L = ['es', 'en'].includes(q.get('l')) ? q.get('l') : ((navigator.language || '').startsWith('es') ? 'es' : 'en');
+  const T = {
+    en: { t: 'Your shack is <em>booked.</em>', s: 'We sent the confirmation to your email. See you in La Saladita!', shack: 'Shack', fechas: 'Dates', hue: 'Guests', total: 'Total', pagado: 'Paid today', saldo: 'Balance (charged automatically on {f})', wa: 'WhatsApp us', volver: 'Back to Casa Akaw', ref: 'Booking', pend: 'Confirming your payment…', demo: 'Demo mode · nothing was charged' },
+    es: { t: 'Tu shack está <em>reservado.</em>', s: 'Te enviamos la confirmación por correo. ¡Nos vemos en La Saladita!', shack: 'Shack', fechas: 'Fechas', hue: 'Huéspedes', total: 'Total', pagado: 'Pagado hoy', saldo: 'Saldo (se cobra solo el {f})', wa: 'Escríbenos por WhatsApp', volver: 'Volver a Casa Akaw', ref: 'Reserva', pend: 'Confirmando tu pago…', demo: 'Modo demo · no se cobró nada' },
+  }[L];
+  const dinero = (n) => new Intl.NumberFormat(L === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: C.moneda, maximumFractionDigits: 0 }).format(n);
+  const fecha = (d) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+  document.getElementById('titulo').innerHTML = T.t; document.getElementById('sub').textContent = T.s;
+  document.getElementById('wa').textContent = T.wa; document.getElementById('volver').textContent = T.volver; document.getElementById('demo').textContent = T.demo;
+  document.getElementById('wa').href = `https://wa.me/${C.whatsapp}`;
+  let b;
+  if (q.get('demo')) {
+    document.getElementById('demo').style.display = 'inline-block';
+    b = { tipo: q.get('tipo'), check_in: q.get('in'), check_out: q.get('out'), guests: q.get('hue'), total: +q.get('total'), paid: +q.get('hoy'), balance: +q.get('saldo'), balance_date: q.get('fs'), ref: 'DEMO' };
+  } else if (q.get('b') && C.api) {
+    // confirmación real: el webhook de Stripe ya marcó la reserva; se consulta por id + sesión
+    for (let i = 0; i < 8 && !b; i++) {
+      const r = await fetch(`${C.api}/booking-status?b=${encodeURIComponent(q.get('b'))}&s=${encodeURIComponent(q.get('session_id') || '')}`).catch(() => null);
+      const j = r && r.ok ? await r.json() : null;
+      if (j && j.status === 'confirmed') b = j; else { document.getElementById('sub').textContent = T.pend; await new Promise((x) => setTimeout(x, 1500)); }
+    }
+  }
+  if (!b) return;
+  const tipo = C.tipoDe(b.tipo), conAc = tipo && tipo.ac === b.tipo;
+  document.getElementById('det').innerHTML = `
+    <div><span>${T.ref}</span><b>${b.ref}</b></div>
+    <div><span>${T.shack}</span><b>${tipo ? tipo.nombre[L] + (conAc ? (L === "es" ? " · con aire acondicionado" : " · with A/C") : "") : b.tipo}</b></div>
+    <div><span>${T.fechas}</span><b>${fecha(b.check_in)} → ${fecha(b.check_out)}</b></div>
+    <div><span>${T.hue}</span><b>${b.guests}</b></div>
+    <div><span>${T.total}</span><b>${dinero(b.total)}</b></div>
+    <div class="hoy"><span>${T.pagado}</span><span>${dinero(b.paid)}</span></div>
+    ${b.balance > 0 ? `<div><span>${T.saldo.replace('{f}', fecha(b.balance_date))}</span><b>${dinero(b.balance)}</b></div>` : ''}`;
+})();
+</script>
+</body>
+</html>
