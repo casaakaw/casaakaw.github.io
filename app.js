@@ -24,7 +24,7 @@
       cw_eti: 'Co-working', cw_h2: 'An office with a <em>jungle view.</em>', cw_p: 'An air-conditioned room with long hardwood tables, power outlets at every seat, natural light and Starlink. When you need a break, the lounge with hand-drawn ocean murals is right next door.', cw1: 'Air-conditioned', cw2: 'Outlets at every seat', cw3: 'Starlink Wi-Fi', cw4: 'Lounge & library',
       loc_eti: 'Location', loc_h2: 'A short walk to <em>the lineup.</em>', loc1: 'Land at Ixtapa–Zihuatanejo airport', loc2: 'Drive north along the coast road', loc3: 'Among mango trees in La Saladita', loc4: 'Walk to Playa La Saladita, about 360 m away', loc_ir: 'Open in Google Maps',
       am_eti: 'Amenities', am_h2: 'Everything a surf trip <em>needs.</em>', am1: 'Pool', am1p: 'Cool off between sessions.', am2: 'Co-working & lounge', am2p: 'Air-conditioned, with Starlink Wi-Fi and outlets at every seat.',
-      am3: 'Grill & fire pit', am3p: 'Sunset BBQs with your crew.', am4: 'Yoga & workout deck', am4p: 'Stretch out the paddle.',
+      am3: 'Grill & fire pit', am3p: 'Sunset BBQs with your crew.', am4: 'Yoga & workout deck', am4p: 'Stretch out the paddle.', am5: 'Palapa', am5p: 'The heart of Casa Akaw: shade, hammocks and long tables under the thatch.', am5alt: 'Palapa dining area with hammocks', am6: 'Restaurant & kitchen', am6p: 'Meals and drinks from our container kitchen, right by the palapa.', am6alt: "The on-site restaurant's container kitchen",
       cita: '“The best surfer out there is the one having the most fun.”', ga_eti: 'Gallery', ga_h2: 'Life at <em>Casa Akaw.</em>',
       ub_eti: 'La Saladita, Guerrero', ub_h2: 'A long, playful <em>left.</em>',
       ub_p: 'La Saladita is a long left point over rock and sand that links clean sections and stays fun for longboards and beginners. Troncones, a surf and yoga town, is a short drive south.',
@@ -82,7 +82,7 @@
       cw_eti: 'Coworking', cw_h2: 'Una oficina con <em>vista a la selva.</em>', cw_p: 'Un salón con aire acondicionado, mesas largas de madera, contactos en cada lugar, luz natural y Starlink. Para el descanso, el lounge con murales del océano dibujados a mano está a un lado.', cw1: 'Aire acondicionado', cw2: 'Contactos en cada lugar', cw3: 'Wifi Starlink', cw4: 'Lounge y biblioteca',
       loc_eti: 'Ubicación', loc_h2: 'A unos pasos <em>de la ola.</em>', loc1: 'Aterrizas en el aeropuerto de Ixtapa–Zihuatanejo', loc2: 'Manejas al norte por la carretera costera', loc3: 'Entre árboles de mango en La Saladita', loc4: 'Caminas a Playa La Saladita, a unos 360 m', loc_ir: 'Abrir en Google Maps',
       am_eti: 'Amenidades', am_h2: 'Todo lo que un viaje de surf <em>necesita.</em>', am1: 'Alberca', am1p: 'Para refrescarte entre sesiones.', am2: 'Coworking y lounge', am2p: 'Con aire acondicionado, wifi Starlink y contactos en cada lugar.',
-      am3: 'Asador y fogata', am3p: 'Carne asada al atardecer.', am4: 'Deck de yoga y ejercicio', am4p: 'Estira después de remar.',
+      am3: 'Asador y fogata', am3p: 'Carne asada al atardecer.', am4: 'Deck de yoga y ejercicio', am4p: 'Estira después de remar.', am5: 'Palapa', am5p: 'El corazón de Casa Akaw: sombra, hamacas y mesas largas bajo la palma.', am5alt: 'Comedor de la palapa con hamacas', am6: 'Restaurante y cocina', am6p: 'Comida y bebidas de nuestra cocina en contenedor, junto a la palapa.', am6alt: 'La cocina en contenedor del restaurante',
       cita: '“El mejor surfista es el que más se divierte.”', ga_eti: 'Galería', ga_h2: 'La vida en <em>Casa Akaw.</em>',
       ub_eti: 'La Saladita, Guerrero', ub_h2: 'Una izquierda larga y <em>divertida.</em>',
       ub_p: 'La Saladita es una izquierda larga sobre roca y arena que conecta secciones limpias y es ideal para longboard y principiantes. Troncones, pueblo de surf y yoga, está a pocos minutos al sur.',
@@ -132,7 +132,7 @@
 
   function pintarTextos() {
     document.documentElement.lang = L;
-    $$('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v; });
+    $$('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v; });     $$('[data-t-alt]').forEach(el => { const v = t(el.dataset.tAlt); if (v) el.alt = v; });
     $('#idioma').textContent = L === 'en' ? 'ES' : 'EN';
     pintarShacks(); pintarFaq();
     const wa = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t('wa_msg'))}`;
