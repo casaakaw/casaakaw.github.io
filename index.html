@@ -352,7 +352,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   .panel .resumen-fechas,.fila2{grid-template-columns:1fr}
   .opcion{grid-template-columns:90px 1fr}.opcion img{width:90px;height:70px}
 }
-</style>
+.pet-tag{display:inline-block;background:#e3f0e6;color:#2f7d4f;border-radius:999px;padding:2px 10px;font:600 12px var(--sans);margin-left:8px;vertical-align:middle}.resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}.resena{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:20px}.resena .estrellas{color:#d9a441;letter-spacing:3px;margin-bottom:10px}.resena p{margin:0 0 14px}.resena footer{font-weight:700}.resena small{color:var(--gris)}.cita{border-left:4px solid #2f7d4f;background:#f7f5ef;border-radius:0 16px 16px 0;padding:18px 20px;margin:24px 0 0}.cita p{margin:0 0 10px;font-style:italic}.cita footer{font-weight:700}</style>
 </head>
 <body>
 <div class="demo" id="aviso-demo" data-t="demo">Demo mode · no payment is processed</div>
@@ -382,7 +382,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     </div>
   </section>
 
-  <section id="nosotros" class="con-hojas">
+  <section id="about" class="con-hojas"><div class="env intro"><div class="aparece"><h2 style="font-size:clamp(38px,5vw,64px);margin-top:14px" data-t="about_h2">About us</h2><p data-t="about_p1">Casa Akaw is not a hotel. It is a small community of 18 eco surf shacks built from upcycled shipping containers in Playa La Saladita, Guerrero, a six-minute walk from one of Mexico's longest left point breaks. Opened in 2024, designed following EDGE green building guidelines and built as a 100% Mexican project, Casa Akaw grew out of more than a decade of work in sustainability and a deep connection to the outdoors. Behind it is Devva, a group created to build projects that reconnect people with nature.</p><p data-t="about_p2">Our mission is simple: strengthen the connection with nature and with the local community, and keep our impact as low as possible. Through surfing, we reconnect with the natural world and learn to respect it. Casa Akaw was made for surfers, remote workers and slow travelers: surf at dawn, afternoons in the coworking, evenings under the mango trees.</p><blockquote class="cita"><p data-t="about_cita">This gem is nestled between mango groves, everything is very clean and modern while also giving cool surf shack vibes. The man even climbed a coconut tree for us one morning when he heard us talking about wanting cocos.</p><footer data-t="about_cita_autor">Indica Hoogen, Google review · 4.8 ★ on Google</footer></blockquote></div></div></section><section id="nosotros" class="con-hojas">
     <img class="hoja der" data-hoja="der" data-vel="160" src="img/hf/hojas-der.webp" alt="" aria-hidden="true" onerror="this.remove()">
     <div class="env intro">
       <div class="aparece">
@@ -422,7 +422,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
         <div><span class="etiqueta" data-t="sh_eti">Surf shacks</span><h2 data-t="sh_h2" data-html>Three ways to <em>stay.</em></h2></div>
         <p data-t="sh_p">Every shack has a private bathroom, a private terrace and Starlink Wi-Fi for remote work.</p>
       </div>
-      <div class="filtros" id="filtros"> <button type="button" class="chip-filtro" id="f-ac" aria-pressed="false" data-t="filtro_ac">Aire acondicionado</button> <button type="button" class="chip-filtro" id="f-cocina" aria-pressed="false" data-t="filtro_cocina">Cocineta privada</button> <label class="filtro-huesp"><span data-t="filtro_huesp">Nº de huéspedes</span><select id="f-hue"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label> </div> <div class="shacks" id="lista-shacks"></div>
+      <div class="filtros" id="filtros"> <button type="button" class="chip-filtro" id="f-ac" aria-pressed="false" data-t="filtro_ac">Aire acondicionado</button> <button type="button" class="chip-filtro" id="f-cocina" aria-pressed="false" data-t="filtro_cocina">Cocineta privada</button> <button type="button" class="chip-filtro" id="f-mascotas" aria-pressed="false" data-t="filtro_mascotas">Pet friendly</button> <label class="filtro-huesp"><span data-t="filtro_huesp">Nº de huéspedes</span><select id="f-hue"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label> </div> <div class="shacks" id="lista-shacks"></div>
     </div>
   </section>
 
@@ -586,7 +586,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
     </div>
   </section>
 
-  <section id="faq">
+  <section id="resenas" class="con-hojas"><div class="env intro"><div class="aparece"><span class="etiqueta" data-t="resenas_insignia">4.8 ★ on Google · 12 reviews</span><h2 style="font-size:clamp(38px,5vw,64px);margin-top:14px" data-t="resenas_h2">What guests say</h2><div class="resenas" id="resenas-lista"></div><p style="margin-top:20px"><a class="boton" href="https://www.google.com/maps/place/CASA+AKAW,+Los+Llanos+del+Temalhuacan+Municipio+de,+428,+Manzana+5+P+1,+2+de+la,+40800+Playa+La+Saladita,+Gro./@17.8452715,-101.7659836,15z/data=!4m6!3m5!1s0x8433f3fbcfaf8eab:0x1d491f9bacff34a5!8m2!3d17.8452729!4d-101.7659836!16s%2Fg%2F11s16wjj25" target="_blank" rel="noopener" data-t="resenas_mas">Read more on Google</a></p></div></div></section><section id="colaboraciones" class="con-hojas"><div class="env intro"><div class="aparece"><h2 style="font-size:clamp(38px,5vw,64px);margin-top:14px" data-t="colab_h2">Collaborations</h2><p data-t="colab_p" data-html>We love working with people who create, teach and share. One thing we don't do: exchanges for free nights. Collaborations at Casa Akaw work through a preferential rate plus the work you propose, agreed in advance with our team. We're open to proposals from influencers and content creators, yoga and wellness teachers, photographers, and anyone who feels aligned with this place. Tell us what you have in mind: <a href="mailto:reservations@casaakaw.com">reservations@casaakaw.com</a></p></div></div></section><section id="faq">
     <div class="env">
       <div class="cabeza aparece"><div><span class="etiqueta">FAQ</span><h2 data-t="fq_h2" data-html>Good to <em>know.</em></h2></div></div>
       <div class="faq" id="faq-lista"></div>
@@ -628,11 +628,11 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 </aside>
 <div class="visor" id="visor"><img alt=""></div>
 
-<script src="config.js?v=202611242027"></script>
+<script src="config.js?v=20261209d"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 <script src="ubicacion.js?v=20261209c" defer></script>
 <script src="mapa-vuelos.js?v=202611242027"></script>
-<script src="app.js?v=202611242027"></script>
+<script src="app.js?v=20261209d"></script>
 <script src="vuelos.js?v=202611242027"></script>
 <script src="efectos.js?v=202611242027"></script>
 </body>
