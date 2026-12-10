@@ -34,7 +34,44 @@
       paso1: 'Dates', paso2: 'Details', paso3: 'Pay', atras: 'Back',
       noche: 'night', noches: 'nights', desde: 'from', por_noche: '/ night', reservar_tipo: 'Book', galeria_nota: 'Representative photos of this shack type. Decoration and details may vary by assigned unit.', hasta: 'Up to', huesp: 'guests', interior: 'indoor', terraza: 'terrace', total: 'total',
       elige: 'Choose your shack', fechas_inv: 'Choose valid dates (minimum {n} night).', sin_disp: 'Sold out for these dates', quedan: 'Only {n} left', cap: 'Max {n} guests',
-      continuar: 'Continue', nombre: 'Full name', email: 'Email', tel: 'WhatsApp / phone', pais: 'Country', hora: 'Estimated arrival time', notas: 'Anything we should know? (surfboards, diet, celebrations)',
+      continuar: 'Continue', nombre: 'Full name', email: 'Email', tel: 'WhatsApp / phone', pais: 'Country', hora: 'Estimated arrival time', notas: 'Anything we should know?',
+      pet_tag: 'Pet friendly',
+      filtro_mascotas: 'Pet friendly',
+      mascota_pregunta: "I'm traveling with a pet",
+      mascota_cantidad: 'Number of pets',
+      mascota_politica_titulo: 'See the pet policy',
+      mascota_politica_intro: 'Pets are welcome in our pet-friendly Single Shacks. Pet-friendly units are limited, so pets are subject to availability: booking with a pet lets us know in advance and we assign you one of them. By booking with a pet, you agree to our pet policy:',
+      mascota_politica_lista: [
+        'You are responsible for keeping your pet under your control and supervision at all times.',
+        'Pets must be kept on a leash in all areas of Casa Akaw, including the pool area, restaurant, garden, hallways and parking lot.',
+        'Pets may not be left alone in the shack at any time.',
+        'Pets may not use the pool, or lie or rest on any furniture, including beds, sofas, chairs, cushions and sun loungers.',
+        "Please do not use Casa Akaw's sheets, towels or linens for your pet. Bring your pet's own towels and bedding.",
+        'Please pick up after your pet and dispose of droppings promptly and properly.',
+        'You are fully responsible for anything your pet causes, including bites, damage to property or furniture, and excessive barking.',
+        'A pet fee of $750 MXN per pet, per stay (plus IVA) applies, for deep cleaning.',
+        ],
+      mascota_acepto: 'I have read and accept the pet policy',
+      mascota_falta: 'Please read and accept the pet policy to continue with a pet.',
+      mascota_cargo: 'Pet fee (deep cleaning) × {n}',
+      resena_google: 'Google review',
+      about_h2: 'About us',
+      about_p1: 'Casa Akaw is not a hotel. It is a small community of 18 eco surf shacks built from upcycled shipping containers in Playa La Saladita, Guerrero, a six-minute walk from one of Mexico\'s longest left point breaks. Opened in 2024, designed following EDGE green building guidelines and built as a 100% Mexican project, Casa Akaw grew out of more than a decade of work in sustainability and a deep connection to the outdoors. Behind it is Devva, a group created to build projects that reconnect people with nature.',
+      about_p2: 'Our mission is simple: strengthen the connection with nature and with the local community, and keep our impact as low as possible. Through surfing, we reconnect with the natural world and learn to respect it. Casa Akaw was made for surfers, remote workers and slow travelers: surf at dawn, afternoons in the coworking, evenings under the mango trees.',
+      about_cita: 'This gem is nestled between mango groves, everything is very clean and modern while also giving cool surf shack vibes. The man even climbed a coconut tree for us one morning when he heard us talking about wanting cocos.',
+      about_cita_autor: 'Indica Hoogen, Google review · 4.8 ★ on Google',
+      resenas_h2: 'What guests say',
+      resenas_insignia: '4.8 ★ on Google · 12 reviews',
+      resenas_mas: 'Read more on Google',
+      resenas: [
+        ['Indica Hoogen', "10/10 recommend staying at Casa Akaw when visiting Saladita!! This gem is nestled between mango groves and has gorgeous views from the rooftop hammock & yoga deck, everything is very clean and modern while also giving cool surf shack vibes... it's so peaceful and quiet I got the best sleep."],
+        ['Justine Kerr Denis', 'Best place to stay in La Saladita. Everything about this place is perfect. Walking distance to the beach/surf, rooms are fully equiped, super clean, coworking space with A/C, shaded pool and spaces to chill during the day. We booked for 2 months before arriving and very happy we did.'],
+        ['Paulina Sidorowicz', 'After several weeks of traveling along the coast and staying in basic, rustic cabanas, it felt wonderful to experience a bit of luxury. Casa Akaw offers great value for money. The place is exceptionally clean and well-maintained by friendly staff.'],
+        ['Theresa E Soley', 'I really enjoyed my time at Akaw. It has nice personal balconies as well as a shared deck for yoga, kitchen, air-conditioned workspace, and pool. Highly recommend for digital nomads who want to be five minutes from an incredible left!'],
+        ['MAD CRIPTO MX', 'Great place to stay at Playa La Saladita one of the best surfing spots in Mexico. There is a restaurant and convenience store right next to Casa Akaw and the beach is like 5 minute walk.'],
+        ],
+      colab_h2: 'Collaborations',
+      colab_p: "We love working with people who create, teach and share. One thing we don't do: exchanges for free nights. Collaborations at Casa Akaw work through a preferential rate plus the work you propose, agreed in advance with our team. We're open to proposals from influencers and content creators, yoga and wellness teachers, photographers, and anyone who feels aligned with this place. Tell us what you have in mind: <a href='mailto:reservations@casaakaw.com'>reservations@casaakaw.com</a>",
       acepto: 'I accept the cancellation policy and house rules.', faltan: 'Please fill in your name, a valid email and phone, and accept the policy.',
       resumen: 'Summary', tarifa: '{n} nights × {t}', tarifa_base: '{n} nights at season rate', desc_larga: 'Long-stay discount ({n} nights)', sin_ac: 'No A/C', con_ac: 'With A/C', ac_nombre: 'with A/C', ac_desde: 'With A/C from {m}', mxn: 'Rates in Mexican pesos (MXN) per night, plus VAT (IVA 16%). Longer stays pay less per night. Totals when booking include VAT.', iva_eti: 'VAT (IVA {p}%)', mas_iva: '+ VAT', con_iva: 'VAT included', subtotal: 'Subtotal', queda1: 'Only 1 left', premium_nota: 'Christmas, New Year and Holy Week nights are Peak Premium and do not get the long-stay discount.', impuestos: 'Taxes included', hoy: 'Due today ({p}%)', saldo: 'Balance, charged automatically on {f}', saldo_hoy: 'Full amount due today (arrival in less than {d} days)',
       pagar: 'Pay {m} securely', pagando: 'Redirecting to secure payment…', error_pago: "We couldn't start the payment. Please try again or contact us on WhatsApp.",
@@ -63,6 +100,7 @@
         ['Is there Wi-Fi for remote work?', 'Yes. There is an air-conditioned co-working room with long tables and outlets at every seat, plus Starlink Wi-Fi throughout the property.'],
         ['How do I get there?', 'Fly into Zihuatanejo (ZIH). La Saladita is about 40 minutes north by car. We can help you arrange a transfer.'],
         ['How do rates work?', 'Rates are per night in Mexican pesos (MXN), plus 16% VAT, and change by season: low season August to October, high season May to July and November, and peak season December to April. From 7 nights the nightly rate drops, from 21 nights it drops again, and from 31 nights you get our best monthly rate. Christmas, New Year and Holy Week are Peak Premium and do not get long-stay discounts.'],
+        ['Can I bring my pet?', 'Yes, in our pet-friendly Single Shacks. A pet fee of $750 MXN per pet, per stay (plus IVA) applies for deep cleaning, and pet-friendly units are limited, so please tell us when you book.'],
       ],
     },
     es: {
@@ -92,7 +130,44 @@
       paso1: 'Fechas', paso2: 'Datos', paso3: 'Pago', atras: 'Atrás',
       noche: 'noche', noches: 'noches', desde: 'desde', por_noche: '/ noche', reservar_tipo: 'Reservar', galeria_nota: 'Fotos de referencia de este tipo de shack. La decoración y los detalles pueden variar según la unidad asignada.', hasta: 'Hasta', huesp: 'huéspedes', interior: 'interior', terraza: 'terraza', total: 'total',
       elige: 'Elige tu shack', fechas_inv: 'Elige fechas válidas (mínimo {n} noche).', sin_disp: 'Sin disponibilidad en esas fechas', quedan: 'Quedan {n}', cap: 'Máximo {n} huéspedes',
-      continuar: 'Continuar', nombre: 'Nombre completo', email: 'Correo', tel: 'WhatsApp / teléfono', pais: 'País', hora: 'Hora estimada de llegada', notas: '¿Algo que debamos saber? (tablas, dieta, celebraciones)',
+      continuar: 'Continuar', nombre: 'Nombre completo', email: 'Correo', tel: 'WhatsApp / teléfono', pais: 'País', hora: 'Hora estimada de llegada', notas: '¿Algo que debamos saber?
+        pet_tag: 'Pet friendly',
+    filtro_mascotas: 'Pet friendly',
+    mascota_pregunta: 'Viajo con mascota',
+    mascota_cantidad: 'Número de mascotas',
+    mascota_politica_titulo: 'Ver la política de mascotas',
+    mascota_politica_intro: 'Las mascotas son bienvenidas en nuestros Single Shacks pet friendly. Las unidades pet friendly son limitadas, así que las mascotas están sujetas a disponibilidad: al reservar con mascota nos avisas con anticipación y te asignamos una de ellas. Al reservar con mascota, aceptas nuestra política de mascotas:
+    mascota_politica_lista: [
+    'Eres responsable de mantener a tu mascota bajo tu control y vigilancia en todo momento.',
+    'El uso de correa es obligatorio en todas las áreas de Casa Akaw, incluyendo alberca, restaurante, jardín, pasillos y estacionamiento.',
+    'No se permite dejar a la mascota sola dentro del shack en ningún momento.',
+    'Las mascotas no pueden usar la alberca, ni echarse o descansar en ningún mueble, incluyendo camas, sillones, sillas, cojines y camastros.',
+    'No utilices sábanas, toallas ni blancos de Casa Akaw para tu mascota. Trae sus propias toallas y cobijas.',
+    'Recoge las heces de tu mascota y deséchalas de inmediato y de manera apropiada.',
+    'Eres totalmente responsable de cualquier inconveniente que tu mascota ocasione, incluyendo mordeduras, daños a bienes o mobiliario y ladridos excesivos.',
+    'Aplica un cargo por mascota de $750 MXN por mascota, por estancia (más IVA), por concepto de limpieza profunda.',
+    ],
+    mascota_acepto: 'Leí y acepto la política de mascotas',
+    mascota_falta: 'Lee y acepta la política de mascotas para continuar con mascota.',
+    mascota_cargo: 'Cargo por mascota (limpieza profunda) × {n}',
+    resena_google: 'Reseña de Google',
+    about_h2: 'Nosotros',
+    about_p1: 'Casa Akaw no es un hotel. Es una pequeña comunidad de 18 eco surf shacks hechos con contenedores reciclados en Playa La Saladita, Guerrero, a seis minutos caminando de una de las izquierdas más largas de México. Abrió en 2024, diseñado siguiendo los lineamientos de construcción sustentable EDGE y construido como un proyecto 100% mexicano. Casa Akaw nace de más de una década de trabajo en sustentabilidad y de una conexión profunda con la vida al aire libre. Detrás está Devva, un grupo creado para construir proyectos que reconectan a las personas con la naturaleza.',
+    about_p2: 'Nuestra misión es simple: fortalecer la conexión con la naturaleza y con la comunidad local, y mantener nuestro impacto lo más bajo posible. A través del surf, reconectamos con el entorno natural y aprendemos a respetarlo. Casa Akaw está pensado para surfistas, trabajadores remotos y viajeros sin prisa: surf al amanecer, tardes en el coworking, atardeceres bajo los mangos.',
+    about_cita: 'This gem is nestled between mango groves, everything is very clean and modern while also giving cool surf shack vibes. The man even climbed a coconut tree for us one morning when he heard us talking about wanting cocos.',
+    about_cita_autor: 'Indica Hoogen, reseña de Google · 4.8 ★ en Google',
+    resenas_h2: 'Lo que dicen nuestros huéspedes',
+    resenas_insignia: '4.8 ★ en Google · 12 reseñas',
+    resenas_mas: 'Leer más en Google',
+    resenas: [
+  ['Indica Hoogen', "10/10 recommend staying at Casa Akaw when visiting Saladita!! This gem is nestled between mango groves and has gorgeous views from the rooftop hammock & yoga deck, everything is very clean and modern while also giving cool surf shack vibes... it's so peaceful and quiet I got the best sleep."],
+    ['Justine Kerr Denis', 'Best place to stay in La Saladita. Everything about this place is perfect. Walking distance to the beach/surf, rooms are fully equiped, super clean, coworking space with A/C, shaded pool and spaces to chill during the day. We booked for 2 months before arriving and very happy we did.'],
+    ['Paulina Sidorowicz', 'After several weeks of traveling along the coast and staying in basic, rustic cabanas, it felt wonderful to experience a bit of luxury. Casa Akaw offers great value for money. The place is exceptionally clean and well-maintained by friendly staff.'],
+    ['Theresa E Soley', 'I really enjoyed my time at Akaw. It has nice personal balconies as well as a shared deck for yoga, kitchen, air-conditioned workspace, and pool. Highly recommend for digital nomads who want to be five minutes from an incredible left!'],
+    ['MAD CRIPTO MX', 'Great place to stay at Playa La Saladita one of the best surfing spots in Mexico. There is a restaurant and convenience store right next to Casa Akaw and the beach is like 5 minute walk.'],
+    ],
+    colab_h2: 'Colaboraciones',
+    colab_p: "Nos encanta trabajar con personas que crean, enseñan y comparten. Algo que no hacemos: intercambios por noches gratis. Las colaboraciones en Casa Akaw funcionan con una tarifa preferencial más el trabajo que propongas, acordado antes con nuestro equipo. Estamos abiertos a propuestas de influencers y creadores de contenido, profesoras y profesores de yoga y wellness, fotografía, y quien se sienta alineado con este lugar. Cuéntanos tu idea: <a href='mailto:reservations@casaakaw.com'>reservations@casaakaw.com</a>",
       acepto: 'Acepto la política de cancelación y el reglamento.', faltan: 'Escribe tu nombre, un correo y teléfono válidos, y acepta la política.',
       resumen: 'Resumen', tarifa: '{n} noches × {t}', tarifa_base: '{n} noches con tarifa de temporada', desc_larga: 'Descuento por estancia larga ({n} noches)', sin_ac: 'Sin aire', con_ac: 'Con aire acondicionado', ac_nombre: 'con aire acondicionado', ac_desde: 'Con aire acondicionado desde {m}', mxn: 'Tarifas en pesos mexicanos (MXN) por noche, más IVA (16 %). Entre más noches te quedas, menos pagas por noche. Al reservar ves el total con IVA.', iva_eti: 'IVA ({p} %)', mas_iva: '+ IVA', con_iva: 'IVA incluido', subtotal: 'Subtotal', queda1: 'Queda 1', premium_nota: 'Las noches de Navidad, Año Nuevo y Semana Santa son Peak Premium y no reciben el descuento por estancia larga.', impuestos: 'Impuestos incluidos', hoy: 'A pagar hoy ({p}%)', saldo: 'Saldo, se cobra solo el {f}', saldo_hoy: 'Total a pagar hoy (llegada en menos de {d} días)',
       pagar: 'Pagar {m} de forma segura', pagando: 'Abriendo el pago seguro…', error_pago: 'No pudimos iniciar el pago. Intenta de nuevo o escríbenos por WhatsApp.',
@@ -121,6 +196,7 @@
         ['¿Hay wifi para trabajar?', 'Sí. Hay un coworking con aire acondicionado, mesas largas y contactos en cada lugar, además de wifi Starlink en toda la propiedad.'],
         ['¿Cómo llego?', 'Vuela a Zihuatanejo (ZIH). La Saladita está a unos 40 minutos al norte en auto. Te ayudamos a organizar el traslado.'],
         ['¿Cómo funcionan las tarifas?', 'Las tarifas son por noche, en pesos mexicanos (MXN), más IVA del 16 %, y cambian por temporada: baja de agosto a octubre, alta de mayo a julio y noviembre, y pico de diciembre a abril. Desde 7 noches baja el precio por noche, desde 21 baja otra vez y desde 31 noches tienes nuestra mejor tarifa mensual. Navidad, Año Nuevo y Semana Santa son Peak Premium y no reciben descuento por estancia larga.'],
+    ['¿Puedo traer a mi mascota?', 'Sí, en nuestros Single Shacks pet friendly. Aplica un cargo de $750 MXN por mascota, por estancia (más IVA) por limpieza profunda, y las unidades pet friendly son limitadas, así que avísanos al reservar.'],
       ],
     },
   };
@@ -130,11 +206,12 @@
   const dinero = (n) => new Intl.NumberFormat(L === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: C.moneda, maximumFractionDigits: 0 }).format(n);
   const fechaLarga = (d) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 
+  const pintarResenas = () => { const el = $(#'resenas-lista'); if (!el) return; el.innerHTML = (T[L].resenas || T.en.resenas || []).map(([n, x]) => `<article class="resena"><div class="estrellas">★★★★★</div><p>${x}</p><footer>— ${n}</footer><small>${t('resena_google')}</small></article>`).join('');};
   function pintarTextos() {
     document.documentElement.lang = L;
     $$('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v; });     $$('[data-t-alt]').forEach(el => { const v = t(el.dataset.tAlt); if (v) el.alt = v; });
     $('#idioma').textContent = L === 'en' ? 'ES' : 'EN';
-    pintarShacks(); pintarFaq();
+    pintarShacks(); pintarFaq(); pintarResenas();
     const wa = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(t('wa_msg'))}`;
     $('#wa-flotante').href = wa; $('#wa-texto').href = wa;
     $('#f-tel').textContent = C.telefono; $('#f-tel').href = 'tel:' + C.telefono.replace(/\s/g, '');
@@ -143,9 +220,9 @@
   }
   $('#idioma').addEventListener('click', () => { L = L === 'en' ? 'es' : 'en'; try { localStorage.setItem('akaw-idioma', L); } catch {} pintarTextos(); });
 
-  const largaDesde = (id, tramo, n) => Math.min(...Object.values(C.tarifas[id]).map((r) => r[tramo])) * n;  const filtros = { ac: false, cocina: false, hue: 2 }; const pasaFiltro = (x) => (!filtros.ac || !!x.ac) && (!filtros.cocina || x.id === 'luxury' || x.ac === 'luxury-ac') && x.huespedes >= filtros.hue; function pintarShacks() {
+  const largaDesde = (id, tramo, n) => Math.min(...Object.values(C.tarifas[id]).map((r) => r[tramo])) * n;  const filtros = { ac: false, cocina: false, mascotas: false, hue: 2 }; const pasaFiltro = (x) => (!filtros.mascotas || !!x.mascotas) && (!filtros.ac || !!x.ac) && (!filtros.cocina || x.id === 'luxury' || x.ac === 'luxury-ac') && x.huespedes >= filtros.hue; function pintarShacks() {
     const fHue = $('#f-hue'); if (fHue) fHue.value = filtros.hue; $('#lista-shacks').innerHTML = C.tipos.map((x) => `
-      <article class="shack aparece visible"${pasaFiltro(x) ? '' : ' style="display:none"'}><h3 style="margin:0;padding:20px 24px 14px">${x.nombre[L]}</h3>
+      <article class="shack aparece visible"${pasaFiltro(x) ? '' : ' style="display:none"'}><h3 style="margin:0;padding:20px 24px 14px">${x.nombre[L]}${x.mascotas? ' <span class="pet-tag">' + t('pet_tag') + '</span>': ''}</h3>
         <div class="iso"><img class="gal-principal" src="${(x.galeria || [x.img])[0]}" alt="${x.nombre[L]}" loading="lazy"></div>
       <div class="gal-minis" style="display:flex;gap:6px;margin:8px 0 0">${(x.galeria || [x.img]).map((f, i) => `<button type="button" class="gal-mini" data-foto="${f}" style="flex:1;min-width:0;padding:0;border:2px solid ${i === 0 ? '#F6C99A' : 'transparent'};border-radius:6px;overflow:hidden;background:none;cursor:pointer"><img src="${f}" alt="" loading="lazy" style="display:block;width:100%;height:56px;object-fit:cover"></button>`).join('')}</div>
       <p class="nota" style="margin:6px 0 0">${t('galeria_nota')}</p>
@@ -157,7 +234,7 @@
   }
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-foto]'); if (!b) return; const card = b.closest('.shack'); const principal = card && card.querySelector('.gal-principal'); if (!principal) return; principal.src = b.dataset.foto; card.querySelectorAll('[data-foto]').forEach((m) => { m.style.borderColor = (m === b) ? '#F6C99A' : 'transparent'; }); });
   const nombreVar = (id) => { const x = C.tipoDe(id); return x ? x.nombre[L] + (x.ac === id ? ' · ' + t('ac_nombre') : '') : id; };
-  const fAc = $('#f-ac'), fCo = $('#f-cocina'), fHu = $('#f-hue'); const pintaFiltros = () => { if (fAc) fAc.setAttribute('aria-pressed', filtros.ac); if (fCo) fCo.setAttribute('aria-pressed', filtros.cocina); pintarShacks(); }; if (fAc) fAc.addEventListener('click', () => { filtros.ac = !filtros.ac; pintaFiltros(); }); if (fCo) fCo.addEventListener('click', () => { filtros.cocina = !filtros.cocina; pintaFiltros(); }); if (fHu) fHu.addEventListener('change', (e) => { filtros.hue = +e.target.value || 2; const bHue = $('#b-hue'); if (bHue) bHue.value = filtros.hue; pintarShacks(); }); function pintarFaq() { $('#faq-lista').innerHTML = T[L].faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''); }
+  const fAc = $('#f-ac'), fCo = $('#f-cocina'), fMa = $('#f-mascotas'), fHu = $('#f-hue'); const pintaFiltros = () => { if (fAc) fAc.setAttribute('aria-pressed', filtros.ac); if (fCo) fCo.setAttribute('aria-pressed', filtros.cocina); if (fMa) fMa.setAttribute('aria-pressed', filtros.mascotas); pintarShacks(); }; if (fAc) fAc.addEventListener('click', () => { filtros.ac = !filtros.ac; pintaFiltros(); }); if (fCo) fCo.addEventListener('click', () => { filtros.cocina = !filtros.cocina; pintaFiltros(); }); if (fMa) fMa.addEventListener('click', () => { filtros.mascotas = !filtros.mascotas; pintaFiltros(); }); if (fHu) fHu.addEventListener('change', (e) => { filtros.hue = +e.target.value || 2; const bHue = $('#b-hue'); if (bHue) bHue.value = filtros.hue; pintarShacks(); }); function pintarFaq() { $('#faq-lista').innerHTML = T[L].faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join(''); }
 
   // ---------------------------------------------------------------- fechas
   const hoyISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -240,47 +317,47 @@
         <h3 style="font:700 24px var(--serif);margin:6px 0 14px">${t('elige')}</h3>${lista}`;
       const recalc = () => { estado.in = $('#p-in').value; estado.out = $('#p-out').value; estado.hue = +$('#p-hue').value; if (noches(estado.in, estado.out) < C.minNoches) { estado.out = sumar(estado.in, C.minNoches); } $('#b-in').value = estado.in; $('#b-out').value = estado.out; $('#b-hue').value = estado.hue; buscar(); };
       ['#p-in', '#p-out', '#p-hue'].forEach((s) => $(s).addEventListener('change', recalc));
-      $$('.opcion[data-tipo]').forEach((o) => o.addEventListener('click', (e) => { const v = e.target.closest('[data-var]'); if (!o.dataset.tipo) return; estado.tipo = v ? v.dataset.var : o.dataset.tipo; pintarPaso(); }));
+      $$('.opcion[data-tipo]').forEach((o) => o.addEventListener('click', (e) => { const v = e.target.closest('[data-var]'); if (!o.dataset.tipo) return; estado.tipo = v ? v.dataset.var : o.dataset.tipo; if (!(C.tipoDe(estado.tipo) || {}).mascotas) delete estado.huesped.mascota; pintarPaso(); }));
       sig.textContent = t('continuar'); sig.disabled = !estado.tipo || !Array.isArray(estado.disp);
       sig.onclick = () => { paso = 2; pintarPaso(); };
     } else if (paso === 2) {
-      const h = estado.huesped;
+      const h = estado.huesped; const galPaso2 = C.galeriaDe(estado.tipo); const fotosPaso2 = galPaso2.length ? `<div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:6px">${galPaso2.map((f) => `<img src="${f}" alt="${nombreVar(estado.tipo)}" style="width:96px;height:72px;object-fit:cover;border-radius:10px;flex:0 0 auto">`).join('')}</div><p class="nota" style="margin-bottom:12px">${t('galeria_nota')}</p>` : ''; const tipoPaso2 = C.tipoDe(estado.tipo); const petPaso2 = tipoPaso2 && tipoPaso2.mascotas; const petPaso2Si = petPaso2 && h.mascota && h.mascota.si;
       cont.innerHTML = `
-        <label class="campo">${t('nombre')}<input id="g-nombre" autocomplete="name" value="${h.nombre || ''}"></label>
+        ${fotosPaso2}<label class="campo">${t('nombre')}<input id="g-nombre" autocomplete="name" value="${h.nombre || ''}"></label>
         <div class="fila2"><label class="campo">${t('email')}<input id="g-email" type="email" autocomplete="email" value="${h.email || ''}"></label>
           <label class="campo">${t('tel')}<input id="g-tel" type="tel" autocomplete="tel" value="${h.tel || ''}"></label></div>
         <div class="fila2"><label class="campo">${t('pais')}<input id="g-pais" autocomplete="country-name" value="${h.pais || ''}"></label>
           <label class="campo">${t('hora')}<input id="g-hora" type="time" value="${h.hora || '15:00'}"></label></div>
-        <label class="campo">${t('notas')}<textarea id="g-notas" rows="3">${h.notas || ''}</textarea></label>
+        <label class="campo">${t('notas')}<textarea id="g-notas" rows="3">${h.notas || ''}</textarea></label>${petPaso2 ? `<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:12px"><input type="checkbox" id="g-mascota" style="width:auto;margin-top:3px"${petPaso2Si ? ' checked' : ''}>${t('mascota_pregunta')}</label><div id="g-mascota-detalle" style="display:${petPaso2Si ? 'block' : 'none'};margin:10px 0 0 28px"><label class="campo">${t('mascota_cantidad')}<select id="g-mascota-n"><option value="1"${(h.mascota && h.mascota.n === 2) ? '' : ' selected'}>1</option><option value="2"${(h.mascota && h.mascota.n === 2) ? ' selected' : ''}>2</option></select></label><details style="margin-top:10px"><summary>${t('mascota_politica_titulo')}</summary><p>${t('mascota_politica_intro')}</p><ul>${(T[L].mascota_politica_lista || T.en.mascota_politica_lista || []).map((b) => '<li>' + b + '</li>').join('')}</ul></details><label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:10px"><input type="checkbox" id="g-mascota-acepto" style="width:auto;margin-top:3px"${(h.mascota && h.mascota.acepto) ? ' checked' : ''}> ${t('mascota_acepto')}</label></div>` : ''}
         <p class="nota" style="margin-bottom:12px">${t('politica')}</p>
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" id="g-acepto" style="width:auto;margin-top:3px" ${h.acepto ? 'checked' : ''}> ${t('acepto')}</label>
         <p class="error" id="g-error"></p>`;
-      sig.textContent = t('continuar'); sig.disabled = false;
+      const chkM = $('#g-mascota'); if (chkM) chkM.addEventListener('change', () => { const dm = $('#g-mascota-detalle'); if (dm) dm.style.display = chkM.checked ? 'block' : 'none'; }); sig.textContent = t('continuar'); sig.disabled = false;
       sig.onclick = () => {
         const g = { nombre: $('#g-nombre').value.trim(), email: $('#g-email').value.trim(), tel: $('#g-tel').value.trim(), pais: $('#g-pais').value.trim(), hora: $('#g-hora').value, notas: $('#g-notas').value.trim(), acepto: $('#g-acepto').checked };
-        estado.huesped = g;
+        if (petPaso2 && $('#g-mascota') && $('#g-mascota').checked) g.mascota = { si: true, n: +($('#g-mascota-n').value || 1), acepto: $('#g-mascota-acepto').checked }; else delete g.mascota; estado.huesped = g; if (g.mascota && g.mascota.si && !g.mascota.acepto) { $('#g-error').textContent = t('mascota_falta'); return; }
         if (!g.nombre || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email) || !/^[+\d\s().-]{8,}$/.test(g.tel) || !g.acepto) { $('#g-error').textContent = t('faltan'); return; }
         paso = 3; pintarPaso();
       };
     } else {
-      const x = C.tipoDe(estado.tipo), d = estado.disp.find((z) => z.id === estado.tipo), n = noches(estado.in, estado.out), m = montos(d.total);
+      const x = C.tipoDe(estado.tipo), d = estado.disp.find((z) => z.id === estado.tipo), n = noches(estado.in, estado.out); const petN = (estado.huesped.mascota && estado.huesped.mascota.si) ? (+estado.huesped.mascota.n || 1) : 0; const petFee = petN * C.tarifaMascota; const dd = petFee ? { ...d, iva: Math.round((d.subtotal + petFee) * C.iva), total: d.subtotal + petFee + Math.round((d.subtotal + petFee) * C.iva) } : d; const m = montos(dd.total);
       const hayPremium = Array.from({ length: n }, (_, i) => C.esPremium(sumar(estado.in, i))).some(Boolean);
       cont.innerHTML = `<h3 style="font:700 24px var(--serif);margin-bottom:12px">${t('resumen')}</h3>
         <div class="opcion elegida" style="cursor:default"><img src="${C.fotoDe(estado.tipo)}" alt=""><div><h4>${nombreVar(estado.tipo)}</h4><small>${fechaLarga(estado.in)} → ${fechaLarga(estado.out)}</small><small>${estado.hue} ${t('huesp')} · ${estado.huesped.nombre}</small></div></div>
         <div class="cuenta">
-          ${d.ahorro > 0
-            ? `<div class="l"><span>${t('tarifa_base', { n })}</span><span>${dinero(d.base)}</span></div>
-               <div class="l" style="color:#2f7d4f"><span>${t('desc_larga', { n })}</span><span>−${dinero(d.ahorro)}</span></div>`
-            : `<div class="l"><span>${t('tarifa', { n, t: dinero(d.nightly) })}</span><span>${dinero(d.subtotal)}</span></div>`}
-          ${d.iva ? `<div class="l"><span>${t('iva_eti', { p: Math.round(C.iva * 100) })}</span><span>${dinero(d.iva)}</span></div>` : ''}
+          ${dd.ahorro > 0
+            ? `<div class="l"><span>${t('tarifa_base', { n })}</span><span>${dinero(dd.base)}</span></div>
+               <div class="l" style="color:#2f7d4f"><span>${t('desc_larga', { n })}</span><span>−${dinero(dd.ahorro)}</span></div>`
+            : `<div class="l"><span>${t('tarifa', { n, t: dinero(dd.nightly) })}</span><span>${dinero(dd.subtotal)}</span></div>`}
+          ${petFee ? `<div class="l"><span>${t('mascota_cargo', { n: petN })}</span><span>${dinero(petFee)}</span></div>` : ''}${dd.iva ? `<div class="l"><span>${t('iva_eti', { p: Math.round(C.iva * 100) })}</span><span>${dinero(dd.iva)}</span></div>` : ''}
           ${C.impuestosIncluidos ? `<div class="l" style="color:var(--gris);font-size:13px"><span>${t('impuestos')}</span><span></span></div>` : ''}
-          <div class="l total"><span>Total</span><span>${dinero(d.total)}</span></div>
+          <div class="l total"><span>Total</span><span>${dinero(dd.total)}</span></div>
           <div class="l hoy"><span>${m.completo ? t('saldo_hoy', { d: C.diasCobroSaldo }) : t('hoy', { p: Math.round(C.anticipo * 100) })}</span><span>${dinero(m.hoy)}</span></div>
           ${m.completo ? '' : `<div class="l" style="font-size:14px"><span>${t('saldo', { f: fechaLarga(m.fechaSaldo) })}</span><span>${dinero(m.saldo)}</span></div>`}
         </div>
         ${hayPremium && n >= C.tramos[1] ? `<p class="nota" style="margin-bottom:8px">${t('premium_nota')}</p>` : ''}<p class="nota">🔒 ${t('seguro')}</p><p class="nota" style="margin-top:8px">${t('anticipo_nota')}</p><p class="nota" style="margin-top:8px">${t('politica')}</p><p class="error" id="p-error"></p>`;
       sig.textContent = t('pagar', { m: dinero(m.hoy) }); sig.disabled = false;
-      sig.onclick = () => pagar(x, d, m);
+      sig.onclick = () => pagar(x, dd, m);
     }
     atras.onclick = () => { paso = Math.max(1, paso - 1); pintarPaso(); };
   }
@@ -291,7 +368,7 @@
     try {
       if (!C.api) { // demo
         const q = new URLSearchParams({ demo: 1, tipo: estado.tipo, in: estado.in, out: estado.out, hue: estado.hue, total: d.total, hoy: m.hoy, saldo: m.saldo, fs: m.fechaSaldo, nombre: estado.huesped.nombre, email: estado.huesped.email, l: L });
-        await new Promise((r) => setTimeout(r, 900)); location.href = 'gracias.html?' + q; return;
+        if (estado.huesped.mascota && estado.huesped.mascota.si) q.set('mascota', estado.huesped.mascota.n); await new Promise((r) => setTimeout(r, 900)); location.href = 'gracias.html?' + q; return;
       }
       const r = await fetch(`${C.api}/book`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
       const j = await r.json(); if (!r.ok || !j.url) throw new Error(j.error || r.status);
