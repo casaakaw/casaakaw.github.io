@@ -130,13 +130,13 @@
       paso1: 'Fechas', paso2: 'Datos', paso3: 'Pago', atras: 'Atrás',
       noche: 'noche', noches: 'noches', desde: 'desde', por_noche: '/ noche', reservar_tipo: 'Reservar', galeria_nota: 'Fotos de referencia de este tipo de shack. La decoración y los detalles pueden variar según la unidad asignada.', hasta: 'Hasta', huesp: 'huéspedes', interior: 'interior', terraza: 'terraza', total: 'total',
       elige: 'Elige tu shack', fechas_inv: 'Elige fechas válidas (mínimo {n} noche).', sin_disp: 'Sin disponibilidad en esas fechas', quedan: 'Quedan {n}', cap: 'Máximo {n} huéspedes',
-      continuar: 'Continuar', nombre: 'Nombre completo', email: 'Correo', tel: 'WhatsApp / teléfono', pais: 'País', hora: 'Hora estimada de llegada', notas: '¿Algo que debamos saber?
+      continuar: 'Continuar', nombre: 'Nombre completo', email: 'Correo', tel: 'WhatsApp / teléfono', pais: 'País', hora: 'Hora estimada de llegada', notas: '¿Algo que debamos saber?',
         pet_tag: 'Pet friendly',
     filtro_mascotas: 'Pet friendly',
     mascota_pregunta: 'Viajo con mascota',
     mascota_cantidad: 'Número de mascotas',
     mascota_politica_titulo: 'Ver la política de mascotas',
-    mascota_politica_intro: 'Las mascotas son bienvenidas en nuestros Single Shacks pet friendly. Las unidades pet friendly son limitadas, así que las mascotas están sujetas a disponibilidad: al reservar con mascota nos avisas con anticipación y te asignamos una de ellas. Al reservar con mascota, aceptas nuestra política de mascotas:
+    mascota_politica_intro: 'Las mascotas son bienvenidas en nuestros Single Shacks pet friendly. Las unidades pet friendly son limitadas, así que las mascotas están sujetas a disponibilidad: al reservar con mascota nos avisas con anticipación y te asignamos una de ellas. Al reservar con mascota, aceptas nuestra política de mascotas:',
     mascota_politica_lista: [
     'Eres responsable de mantener a tu mascota bajo tu control y vigilancia en todo momento.',
     'El uso de correa es obligatorio en todas las áreas de Casa Akaw, incluyendo alberca, restaurante, jardín, pasillos y estacionamiento.',
@@ -206,7 +206,7 @@
   const dinero = (n) => new Intl.NumberFormat(L === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: C.moneda, maximumFractionDigits: 0 }).format(n);
   const fechaLarga = (d) => new Date(d + 'T12:00:00').toLocaleDateString(L === 'es' ? 'es-MX' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 
-  const pintarResenas = () => { const el = $(#'resenas-lista'); if (!el) return; el.innerHTML = (T[L].resenas || T.en.resenas || []).map(([n, x]) => `<article class="resena"><div class="estrellas">★★★★★</div><p>${x}</p><footer>— ${n}</footer><small>${t('resena_google')}</small></article>`).join('');};
+  const pintarResenas = () => { const el = $('#resenas-lista'); if (!el) return; el.innerHTML = (T[L].resenas || T.en.resenas || []).map(([n, x]) => `<article class="resena"><div class="estrellas">★★★★★</div><p>${x}</p><footer>— ${n}</footer><small>${t('resena_google')}</small></article>`).join('');};
   function pintarTextos() {
     document.documentElement.lang = L;
     $$('[data-t]').forEach((el) => { const v = t(el.dataset.t); if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v; });     $$('[data-t-alt]').forEach(el => { const v = t(el.dataset.tAlt); if (v) el.alt = v; });
