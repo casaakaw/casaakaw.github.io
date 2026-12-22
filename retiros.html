@@ -57,7 +57,7 @@ section{padding:110px 0}
 .cabeza h2{font-size:clamp(36px,5vw,56px);margin:14px 0 18px}
 .lead{font-size:18px;color:var(--gris);max-width:640px}
 .nota{font-size:14px;color:var(--gris);margin-top:18px}
-.pistas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.pistas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px} .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;font:600 13px var(--sans);backdrop-filter:blur(6px)}
 .pista{background:var(--papel);border:1px solid var(--linea);border-radius:22px;overflow:hidden}
 .pista img{height:300px;width:100%;object-fit:cover}
 .pista-info{padding:28px}
@@ -118,17 +118,17 @@ footer{background:var(--tinta);color:#EFE9DC;padding:64px 0 32px}
 <p class="etiqueta" data-t="r_hero_eti">Retiros y grupos</p>
 <h1 data-t="r_h1" data-html>Retiros y <em>grupos.</em></h1>
 <p class="lead" data-t="r_lead">Toda la propiedad para tu grupo: 18 shacks en Playa La Saladita.</p>
-<a class="boton" href="#consulta" data-t="r_hero_boton">Pide una cotización</a>
+<a class="boton" href="#consulta" data-t="r_hero_boton">Pide una cotización</a> <div class="chips"><span class="chip" data-t="r_ch1">Surf retreats</span><span class="chip" data-t="r_ch2">Surf camps</span><span class="chip" data-t="r_ch3">Yoga y wellness</span><span class="chip" data-t="r_ch4">Corporativos</span><span class="chip" data-t="r_ch5">Reuniones familiares</span><span class="chip" data-t="r_ch6">Celebraciones</span></div>
 </div>
 <a id="wa-texto" class="wa-texto" href="https://wa.me/527551363231" target="_blank" rel="noopener"><span>WhatsApp</span><span>↗</span></a>
 </section>
 <section id="tipos">
 <div class="env">
 <div class="cabeza aparece">
-<p class="etiqueta" data-t="r_tr_eti">Dos formas de reunirte</p>
+<p class="etiqueta" data-t="r_tr_eti">Tres formas de reunirte</p>
 <h2 data-t="r_tr_h2" data-html>Elige tu <em>retiro.</em></h2>
 </div>
-<div class="pistas">
+<div class="pistas"> <article class="pista aparece"> <img src="img/retiro-playa.jpg" alt="Surfistas al atardecer en Playa La Saladita"> <div class="pista-info"> <h3 data-t="r_surf_h3">Surf retreats y camps</h3> <p data-t="r_surf_p">El break de La Saladita a 6 minutos a pie: una ola larga y noble para todos los niveles. Sesiones al amanecer, clases y renta de tablas para tu grupo, y la alberca y la palapa para el resto del día.</p> </div> </article>
 <article class="pista aparece">
 <img src="img/retiro-coworking-grupo.jpg" alt="Grupo trabajando en el coworking de Casa Akaw">
 <div class="pista-info">
@@ -228,7 +228,7 @@ footer{background:var(--tinta);color:#EFE9DC;padding:64px 0 32px}
 <div class="campo">
 <label for="r-tipo" data-t="r_f_tipo">Tipo de retiro</label>
 <select id="r-tipo" name="tipo">
-<option value="Corporativo e integración" data-t="r_opt_corp">Corporativo e integración</option>
+<option value="Surf retreats y camps" data-t="r_opt_surf">Surf retreats y camps</option> <option value="Corporativo e integración" data-t="r_opt_corp">Corporativo e integración</option>
 <option value="Yoga y wellness" data-t="r_opt_yoga">Yoga y wellness</option>
 <option value="Otro" data-t="r_opt_otro">Otro</option>
 </select>
@@ -287,8 +287,8 @@ en: {
 n1: 'Surf shacks', n2: 'Amenities', n3: 'Gallery', n4: 'Getting here', n5: 'FAQ', n6: 'Retreats & groups', reservar: 'Book now',
 f_p: 'Modern and sustainable surf shacks in Playa La Saladita, Guerrero, Mexico.', f_c: 'Contact', f_r: 'Stay',
 r_hero_eti: 'Retreats & groups', r_h1: 'Retreats & <em>groups.</em>', r_lead: 'The whole property for your group: 18 shacks at Playa La Saladita.', r_hero_boton: 'Ask for a quote',
-r_tr_eti: 'Two ways to gather', r_tr_h2: 'Choose your <em>retreat.</em>',
-r_corp_h3: 'Corporate & team retreats', r_corp_p: 'Coworking with air conditioning and Starlink for your sessions, the palapa and pool for group dynamics, and the beach a 6-minute walk away for integration activities and surf.',
+r_tr_eti: 'Three ways to gather', r_tr_h2: 'Choose your <em>retreat.</em>',
+r_surf_h3: 'Surf retreats & camps', r_surf_p: 'The La Saladita break a 6-minute walk away: a long, mellow wave for every level. Dawn sessions, lessons and board rentals for your group, and the pool and palapa for the rest of the day.', r_ch1: 'Surf Retreats', r_ch2: 'Surf Camps', r_ch3: 'Yoga & Wellness', r_ch4: 'Corporate Events', r_ch5: 'Family Reunions', r_ch6: 'Celebrations', r_corp_h3: 'Corporate & team retreats', r_corp_p: 'Coworking with air conditioning and Starlink for your sessions, the palapa and pool for group dynamics, and the beach a 6-minute walk away for integration activities and surf.',
 r_yoga_h3: 'Yoga & wellness retreats', r_yoga_p: 'Practice on the rooftop wellness deck, slow down to the rhythm of the place, and enjoy the pool, the common areas and the restaurant on site.',
 r_esp_eti: 'The property', r_esp_h2: 'Spaces for <em>everyone.</em>',
 r_esp_li1: '18 shacks', r_esp_li2: 'Full-property buyout available', r_esp_li3: 'Rooftop wellness deck', r_esp_li4: 'Coworking with air conditioning', r_esp_li5: 'Palapa', r_esp_li6: 'Pool', r_esp_li7: 'On-site restaurant', r_esp_li8: 'Beach 6 minutes on foot',
@@ -303,15 +303,15 @@ r_inc_eti: "What's included", r_inc_h2: "What's <em>included.</em>",
 r_inc_li1: 'Accommodation in the 18 shacks', r_inc_li2: 'Use of the common spaces for the group', r_inc_li3: 'Per-person pricing depends on the season and the size of the group', r_inc_li4: 'A tailored quote within 24 hours',
 r_co_eti: 'Ask for a quote', r_co_h2: 'Tell us about <em>your group.</em>',
 r_f_nombre: 'Name', r_f_contacto: 'Email or WhatsApp', r_f_tipo: 'Retreat type', r_f_fechas: 'Tentative dates', r_f_desde: 'From', r_f_hasta: 'To', r_f_personas: 'Number of people', r_f_mensaje: 'Message (optional)', r_f_enviar: 'Send via WhatsApp', r_f_alt: 'Prefer email? Write to',
-r_opt_corp: 'Corporate & team retreats', r_opt_yoga: 'Yoga & wellness retreats', r_opt_otro: 'Other',
+r_opt_surf: 'Surf retreats & camps', r_opt_corp: 'Corporate & team retreats', r_opt_yoga: 'Yoga & wellness retreats', r_opt_otro: 'Other',
 r_m_saludo: 'Hello Casa Akaw! I would like a quote for a group retreat.', r_m_nombre: 'Name', r_m_contacto: 'Contact', r_m_tipo: 'Retreat type', r_m_fechas: 'Tentative dates', r_m_personas: 'People', r_m_mensaje: 'Message'
 },
 es: {
 n1: 'Surf shacks', n2: 'Amenidades', n3: 'Galería', n4: 'Cómo llegar', n5: 'Preguntas', n6: 'Retiros y grupos', reservar: 'Reservar',
 f_p: 'Surf shacks modernos y sustentables en Playa La Saladita, Guerrero, México.', f_c: 'Contacto', f_r: 'Hospedaje',
 r_hero_eti: 'Retiros y grupos', r_h1: 'Retiros y <em>grupos.</em>', r_lead: 'Toda la propiedad para tu grupo: 18 shacks en Playa La Saladita.', r_hero_boton: 'Pide una cotización',
-r_tr_eti: 'Dos formas de reunirte', r_tr_h2: 'Elige tu <em>retiro.</em>',
-r_corp_h3: 'Corporativos e integración', r_corp_p: 'Coworking con aire acondicionado y Starlink para tus sesiones, palapa y alberca para dinámicas de grupo, y la playa a 6 minutos a pie para actividades de integración y surf.',
+r_tr_eti: 'Tres formas de reunirte', r_tr_h2: 'Elige tu <em>retiro.</em>',
+r_surf_h3: 'Surf retreats y camps', r_surf_p: 'El break de La Saladita a 6 minutos a pie: una ola larga y noble para todos los niveles. Sesiones al amanecer, clases y renta de tablas para tu grupo, y la alberca y la palapa para el resto del día.', r_ch1: 'Surf retreats', r_ch2: 'Surf camps', r_ch3: 'Yoga y wellness', r_ch4: 'Corporativos', r_ch5: 'Reuniones familiares', r_ch6: 'Celebraciones', r_corp_h3: 'Corporativos e integración', r_corp_p: 'Coworking con aire acondicionado y Starlink para tus sesiones, palapa y alberca para dinámicas de grupo, y la playa a 6 minutos a pie para actividades de integración y surf.',
 r_yoga_h3: 'Yoga y wellness', r_yoga_p: 'Practica en el deck de wellness de la azotea, baja el ritmo al compás del lugar y disfruta la alberca, las áreas comunes y el restaurante en el sitio.',
 r_esp_eti: 'La propiedad', r_esp_h2: 'Espacios para <em>todos.</em>',
 r_esp_li1: '18 shacks', r_esp_li2: 'Renta de toda la propiedad disponible', r_esp_li3: 'Deck de wellness en la azotea', r_esp_li4: 'Coworking con aire acondicionado', r_esp_li5: 'Palapa', r_esp_li6: 'Alberca', r_esp_li7: 'Restaurante en el sitio', r_esp_li8: 'Playa a 6 minutos a pie',
@@ -326,7 +326,7 @@ r_inc_eti: 'Qué incluye', r_inc_h2: 'Qué <em>incluye.</em>',
 r_inc_li1: 'Hospedaje en los 18 shacks', r_inc_li2: 'Uso de las áreas comunes para el grupo', r_inc_li3: 'El precio por persona depende de la temporada y del tamaño del grupo', r_inc_li4: 'Una cotización a la medida en menos de 24 horas',
 r_co_eti: 'Pide una cotización', r_co_h2: 'Cuéntanos de <em>tu grupo.</em>',
 r_f_nombre: 'Nombre', r_f_contacto: 'Email o WhatsApp', r_f_tipo: 'Tipo de retiro', r_f_fechas: 'Fechas tentativas', r_f_desde: 'Desde', r_f_hasta: 'Hasta', r_f_personas: 'Número de personas', r_f_mensaje: 'Mensaje (opcional)', r_f_enviar: 'Enviar por WhatsApp', r_f_alt: '¿Prefieres correo? Escríbenos a',
-r_opt_corp: 'Corporativo e integración', r_opt_yoga: 'Yoga y wellness', r_opt_otro: 'Otro',
+r_opt_surf: 'Surf retreats y camps', r_opt_corp: 'Corporativo e integración', r_opt_yoga: 'Yoga y wellness', r_opt_otro: 'Otro',
 r_m_saludo: '¡Hola Casa Akaw! Quiero cotizar un retiro para mi grupo.', r_m_nombre: 'Nombre', r_m_contacto: 'Contacto', r_m_tipo: 'Tipo de retiro', r_m_fechas: 'Fechas tentativas', r_m_personas: 'Personas', r_m_mensaje: 'Mensaje'
 }
 };
